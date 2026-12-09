@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,11 +11,13 @@
   <style>
     :root {
       --bg: #070d1a;
-      --bg-alt: #0b1324;
-      --surface: #111c33;
-      --surface-2: #16233e;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(94, 234, 212, 0.42);
+      --bg-dot: rgba(148, 163, 184, 0.14);
+      --nav-bg: rgba(7, 13, 26, 0.84);
+      --surface: #0f172a;
+      --surface-2: #15213b;
+      --code-bg: #0a1120;
+      --border: rgba(148, 163, 184, 0.17);
+      --border-hover: rgba(94, 234, 212, 0.45);
       --ink: #f8fafc;
       --body: #cbd5e1;
       --muted: #94a3b8;
@@ -23,93 +25,138 @@
       --accent-bright: #14b8a6;
       --accent-soft: #5eead4;
       --accent-bg: rgba(15, 118, 110, 0.18);
-      --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
-      --maxw: 1120px;
+      --chip-bg: rgba(255, 255, 255, 0.045);
+      --spotlight: rgba(20, 184, 166, 0.12);
+      --shadow: 0 22px 50px rgba(2, 6, 23, 0.48);
+      --maxw: 1140px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-dot: rgba(15, 23, 42, 0.09);
+      --nav-bg: rgba(248, 250, 252, 0.88);
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --code-bg: #0b1324;
+      --border: #dfe6ee;
+      --border-hover: rgba(15, 118, 110, 0.45);
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-bright: #0d9488;
+      --accent-soft: #0f766e;
+      --accent-bg: #ecfdf8;
+      --chip-bg: #f1f5f9;
+      --spotlight: rgba(15, 118, 110, 0.08);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: hidden; }
+    html { overflow-x: hidden; scroll-behavior: smooth; }
     body {
       overflow-x: hidden;
       width: 100%;
       font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(900px 500px at 10% -5%, rgba(20, 184, 166, 0.12), transparent 60%),
-        radial-gradient(800px 480px at 95% 5%, rgba(56, 189, 248, 0.08), transparent 55%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 460px at 8% -4%, rgba(20, 184, 166, 0.12), transparent 60%),
+        radial-gradient(760px 420px at 94% 4%, rgba(56, 189, 248, 0.08), transparent 55%),
+        radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: auto, auto, 24px 24px;
       color: var(--body);
-      line-height: 1.65;
-      font-size: 16px;
+      line-height: 1.62;
+      font-size: 15.5px;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
+
     a { color: inherit; text-decoration: none; }
     code {
       font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.87em;
       color: var(--accent-soft);
-      background: rgba(15, 118, 110, 0.18);
-      padding: 0.12em 0.4em;
+      background: var(--accent-bg);
+      padding: 0.1em 0.38em;
       border-radius: 5px;
     }
-
     .container { max-width: var(--maxw); width: 100%; margin: 0 auto; padding: 0 24px; }
 
     /* ---------- Top Navigation ---------- */
     nav.topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 13, 26, 0.82);
+      background: var(--nav-bg);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      height: 66px;
+      gap: 14px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -0.02em;
+      min-width: 0;
     }
     .brand-badge {
-      width: 34px;
-      height: 34px;
+      width: 33px;
+      height: 33px;
       border-radius: 9px;
       display: grid;
       place-items: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #042f2e;
-      background: linear-gradient(135deg, var(--accent-bright), var(--accent-soft));
+      background: linear-gradient(135deg, #14b8a6, #5eead4);
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 20px;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--muted);
     }
-    .nav-links a:hover { color: var(--accent-soft); }
+    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.16s, border-color 0.16s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-soft); border-bottom-color: var(--accent-bright); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.16s, transform 0.16s;
+    }
+    .theme-btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .theme-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 10px 17px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
@@ -120,17 +167,40 @@
       color: #fff;
       box-shadow: 0 8px 24px rgba(15, 118, 110, 0.34);
     }
-    .btn-primary:hover { box-shadow: 0 10px 28px rgba(20, 184, 166, 0.44); }
+    .btn-primary:hover { box-shadow: 0 10px 28px rgba(20, 184, 166, 0.45); }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--chip-bg);
       border-color: var(--border);
       color: var(--ink);
     }
-    .btn-ghost:hover { border-color: var(--border-hover); background: rgba(255, 255, 255, 0.07); }
-    .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-ghost:hover { border-color: var(--border-hover); }
+    .btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ---------- Hero ---------- */
-    .hero { padding: 68px 0 46px; }
+    /* ---------- Spotlight Card Mixin ---------- */
+    .spot-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .spot-card:hover::before { opacity: 1; }
+
+    /* ---------- Split Hero ---------- */
+    .hero { padding: 48px 0 36px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -139,108 +209,194 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-bg);
-      border: 1px solid rgba(94, 234, 212, 0.3);
+      border: 1px solid rgba(94, 234, 212, 0.32);
       color: var(--accent-soft);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .pulse {
       width: 8px;
       height: 8px;
       flex-shrink: 0;
       border-radius: 50%;
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.22);
+      background: #2dd4bf;
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
     }
     .hero h1 {
-      font-size: clamp(2.3rem, 4.8vw, 3.65rem);
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin-bottom: 12px;
+      line-height: 1.07;
+      margin-bottom: 10px;
     }
     .hero .subtitle {
-      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-size: clamp(1.05rem, 1.9vw, 1.3rem);
       font-weight: 600;
       color: var(--accent-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero .lead {
-      max-width: 780px;
-      font-size: 16.5px;
+      font-size: 15.5px;
       color: var(--body);
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
     .hero .lead b { color: var(--ink); font-weight: 650; }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 42px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* ---------- KPI Grid ---------- */
-    .kpi-grid {
+    /* ---------- Hero Interactive Console ---------- */
+    .console-card {
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-width: 0;
+      color: #cbd5e1;
+    }
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      flex-wrap: wrap;
+    }
+    .win-dots { display: flex; gap: 6px; align-items: center; }
+    .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .win-dots i:nth-child(1) { background: #ef4444; }
+    .win-dots i:nth-child(2) { background: #f59e0b; }
+    .win-dots i:nth-child(3) { background: #10b981; }
+    .console-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ctab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #94a3b8;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .ctab.active {
+      color: #5eead4;
+      background: rgba(15, 118, 110, 0.24);
+      border-color: rgba(94, 234, 212, 0.35);
+    }
+    .console-body {
+      padding: 16px 18px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12.2px;
+      line-height: 1.62;
+      overflow-x: auto;
+      min-height: 235px;
+    }
+    .c-pane { display: none; }
+    .c-pane.active { display: block; }
+    .t-ok { color: #34d399; font-weight: 600; }
+    .t-kw { color: #38bdf8; }
+    .t-str { color: #5eead4; }
+    .t-mut { color: #64748b; }
+    .t-hi { color: #f8fafc; font-weight: 600; }
+
+    /* ---------- Bento Highlights ---------- */
+    .bento-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
-    .kpi {
-      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+    .bento {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 18px 20px;
+      min-width: 0;
     }
-    .kpi .num {
-      font-size: 28px;
+    .bento:hover { border-color: var(--border-hover); }
+    .bento-num {
+      font-size: 27px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
-    .kpi .num span { color: var(--accent-soft); }
-    .kpi .lbl {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 5px;
+    .bento-num span { color: var(--accent-bright); }
+    .bento-lbl { font-size: 12.8px; color: var(--muted); margin-top: 4px; margin-bottom: 10px; }
+    .test-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.16);
+      gap: 2px;
+    }
+    .test-bar i.s1 { width: 60%; background: #0f766e; }
+    .test-bar i.s2 { width: 22%; background: #14b8a6; }
+    .test-bar i.s3 { width: 18%; background: #5eead4; }
+    .bento-mini {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-soft);
+      margin-top: 6px;
     }
 
     /* ---------- Sections ---------- */
-    section.sec { padding: 48px 0; border-top: 1px solid rgba(148, 163, 184, 0.1); }
+    section.sec { padding: 44px 0; border-top: 1px solid var(--border); }
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .sec-kicker {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent-soft);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .sec-title {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -0.02em;
     }
 
+    /* ---------- Architecture SVG Showcase ---------- */
+    .arch-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .arch-svg { width: 100%; min-width: 720px; height: auto; display: block; }
+    .arch-caption {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .arch-caption b { color: var(--ink); display: block; margin-bottom: 2px; }
+
     /* ---------- Experience Timeline ---------- */
-    .exp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .exp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .exp-card {
       min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px 26px;
+      padding: 22px 24px;
       transition: border-color 0.2s ease;
     }
     .exp-card:hover { border-color: var(--border-hover); }
@@ -251,43 +407,32 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 8px 16px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .exp-role { font-size: 18px; font-weight: 700; color: var(--ink); }
-    .exp-co { font-size: 14.5px; color: var(--accent-soft); font-weight: 600; margin-top: 2px; }
+    .exp-role { font-size: 17.5px; font-weight: 700; color: var(--ink); }
+    .exp-co { font-size: 14px; color: var(--accent-soft); font-weight: 600; margin-top: 2px; }
     .exp-co span { color: var(--muted); font-weight: 400; }
     .exp-date {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--accent-soft);
       background: var(--accent-bg);
-      border: 1px solid rgba(94, 234, 212, 0.25);
+      border: 1px solid rgba(94, 234, 212, 0.26);
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .exp-bullets { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
-    .exp-bullets li {
-      position: relative;
-      padding-left: 18px;
-      font-size: 14.5px;
-      color: var(--body);
-    }
-    .exp-bullets li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: var(--accent-soft);
-      font-weight: 700;
-    }
+    .exp-bullets { list-style: none; display: grid; gap: 7px; margin-bottom: 13px; }
+    .exp-bullets li { position: relative; padding-left: 18px; font-size: 14px; color: var(--body); }
+    .exp-bullets li::before { content: "→"; position: absolute; left: 0; color: var(--accent-bright); font-weight: 700; }
     .exp-bullets b { color: var(--ink); }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--accent-soft);
-      background: rgba(15, 118, 110, 0.16);
-      border: 1px solid rgba(94, 234, 212, 0.22);
+      background: var(--accent-bg);
+      border: 1px solid rgba(94, 234, 212, 0.24);
       padding: 3px 9px;
       border-radius: 6px;
     }
@@ -295,7 +440,7 @@
     /* ---------- Projects Filter & Cards ---------- */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--chip-bg);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -309,13 +454,9 @@
       border-color: rgba(94, 234, 212, 0.45);
       color: var(--accent-soft);
     }
-
-    .proj-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .proj-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -329,7 +470,7 @@
     .proj-card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
     .proj-card.hidden { display: none; }
     .proj-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .proj-title { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .proj-title { font-size: 16.5px; font-weight: 700; color: var(--ink); }
     .proj-badge {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -337,34 +478,31 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .proj-badge.oss { color: #5eead4; background: rgba(15, 118, 110, 0.2); border: 1px solid rgba(94, 234, 212, 0.3); }
-    .proj-badge.priv { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border: 1px solid rgba(148, 163, 184, 0.24); }
-    .proj-desc { font-size: 14px; color: var(--body); }
+    .proj-badge.oss { color: var(--accent-soft); background: var(--accent-bg); border: 1px solid rgba(94, 234, 212, 0.3); }
+    .proj-badge.priv { color: var(--muted); background: var(--chip-bg); border: 1px solid var(--border); }
+    .proj-desc { font-size: 13.8px; color: var(--body); }
     .proj-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       margin-top: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--accent-soft);
     }
     .proj-link:hover { text-decoration: underline; }
 
     /* ---------- Stack Grid ---------- */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .stack-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
     }
     .stack-card h3 {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -375,71 +513,99 @@
     .stack-tags span {
       font-size: 12.5px;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
       padding: 4px 9px;
       border-radius: 6px;
     }
 
-    /* ---------- EU Visa Readiness ---------- */
-    .visa-grid {
+    /* ---------- Interactive EU Visa Switcher ---------- */
+    .visa-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .visa-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vtab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vtab {
+      background: var(--chip-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vtab.active {
+      background: var(--accent-bg);
+      color: var(--accent-soft);
+      border-color: rgba(94, 234, 212, 0.45);
+    }
+    .visa-pane { display: none; }
+    .visa-pane.active {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
-    .visa-card {
-      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    .vmetric {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 12px;
+      padding: 15px 17px;
     }
-    .visa-country { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-    .visa-scheme {
+    .vmetric .vk {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11px;
+      text-transform: uppercase;
       color: var(--accent-soft);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
-    .visa-card ul { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--body); }
-    .visa-card li b { color: var(--ink); }
+    .vmetric .vv { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .vmetric p { font-size: 13px; color: var(--body); }
 
-    /* ---------- Education & Contact Footer ---------- */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
+    /* ---------- Education & Footer ---------- */
+    .edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .edu-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px 22px;
+      padding: 18px 22px;
     }
-    .edu-card h3 { font-size: 16px; color: var(--ink); font-weight: 700; }
+    .edu-card h3 { font-size: 15.5px; color: var(--ink); font-weight: 700; }
     .edu-card p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 0 56px;
-      margin-top: 24px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 36px 0 54px; margin-top: 20px; }
     .footer-card {
-      background: linear-gradient(135deg, rgba(15, 118, 110, 0.16), rgba(17, 28, 51, 0.95));
-      border: 1px solid rgba(94, 234, 212, 0.25);
+      background: linear-gradient(135deg, var(--accent-bg), var(--surface));
+      border: 1px solid var(--border-hover);
       border-radius: 18px;
-      padding: 28px 30px;
+      padding: 26px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 20px;
     }
-    .footer-card h2 { font-size: 22px; font-weight: 800; color: var(--ink); }
-    .footer-card p { font-size: 14.5px; color: var(--body); margin-top: 4px; }
+    .footer-card h2 { font-size: 21px; font-weight: 800; color: var(--ink); }
+    .footer-card p { font-size: 14px; color: var(--body); margin-top: 4px; }
+
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
+      z-index: 90;
       background: #0f766e;
       color: #fff;
       padding: 10px 16px;
@@ -453,26 +619,24 @@
     }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .proj-grid, .stack-grid, .visa-grid, .edu-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proj-grid, .stack-grid, .edu-grid, .visa-pane.active, .arch-caption { grid-template-columns: minmax(0, 1fr); }
       .nav-links { display: none; }
     }
-    @media (max-width: 540px) {
-      html, body { max-width: 100vw; overflow-x: hidden; }
+    @media (max-width: 560px) {
       .container { padding: 0 16px; max-width: 100%; }
       .nav-inner { height: 58px; gap: 8px; }
-      .brand { font-size: 14px; gap: 8px; min-width: 0; }
-      .brand-badge { width: 28px; height: 28px; font-size: 11px; flex-shrink: 0; }
-      nav.topbar .btn { padding: 7px 10px; font-size: 11.5px; gap: 5px; white-space: nowrap; flex-shrink: 0; }
-      nav.topbar .btn svg { width: 13px; height: 13px; }
-      .status-pill { display: flex; width: 100%; font-size: 11px; padding: 7px 12px; line-height: 1.4; border-radius: 12px; }
-      .hero { padding: 30px 0 26px; }
-      .cta-row .btn { max-width: 100%; font-size: 13px; padding: 9px 14px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .kpi { padding: 13px; min-width: 0; }
-      .kpi .num { font-size: 21px; }
-      .exp-card, .proj-card, .visa-card, .edu-card, .stack-card { padding: 16px; min-width: 0; }
+      .brand { font-size: 14px; gap: 8px; }
+      .brand-badge { width: 28px; height: 28px; font-size: 11px; }
+      .nav-actions .btn { padding: 7px 10px; font-size: 11.5px; gap: 5px; }
+      .status-pill { display: flex; width: 100%; font-size: 11px; padding: 7px 12px; border-radius: 12px; }
+      .hero { padding: 28px 0 24px; }
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .bento { padding: 13px; }
+      .bento-num { font-size: 21px; }
+      .exp-card, .proj-card, .stack-card, .edu-card, .visa-shell { padding: 16px; }
       .footer-card { padding: 18px; }
     }
   </style>
@@ -485,56 +649,190 @@
       <span class="brand-badge">NM</span>
       <span>Navid Mirtorabi</span>
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#stack">Tech Stack</a>
-      <a href="#eu-visa">EU Relocation</a>
+      <a href="#eu-visa">EU Visa</a>
     </div>
-    <a class="btn btn-primary" href="Navid_Mirtorabi_EU_CV.pdf" download>
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download CV (PDF)
-    </a>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" type="button" title="Toggle Dark/Light Theme" onclick="toggleTheme()">
+        <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+      <a class="btn btn-primary" href="Navid_Mirtorabi_EU_CV.pdf" download>
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV (PDF)
+      </a>
+    </div>
   </div>
 </nav>
 
 <main class="container">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="status-pill">
-      <span class="pulse"></span>
-      Open to EU Relocation · Visa Sponsorship Eligible (NL · DE · SE)
-    </div>
-    <h1>Navid Mirtorabi</h1>
-    <div class="subtitle">Senior Backend Developer specializing in PHP, Laravel &amp; Financial Systems</div>
-    <p class="lead">
-      5+ years architecting production backends that handle real money and complex multi-party workflows — from greenfield <b>Laravel 13 modular monoliths</b> and double-entry financial ledgers to zero-downtime major upgrades and <b>1,485+ automated tests</b>.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="Navid_Mirtorabi_EU_CV.pdf" download>
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download EU CV (PDF)
-      </a>
-      <a class="btn btn-ghost" href="https://github.com/namirma" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-        GitHub
-      </a>
-      <a class="btn btn-ghost" href="https://linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
-        LinkedIn
-      </a>
-      <button class="btn btn-ghost" type="button" onclick="copyEmail()">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        navidmirtorabi1@gmail.com
-      </button>
+  <!-- Split Hero -->
+  <section class="hero" id="overview">
+    <div class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="pulse"></span>
+          Open to EU Relocation · Visa Sponsorship Eligible (NL · DE · SE)
+        </div>
+        <h1>Navid Mirtorabi</h1>
+        <div class="subtitle">Senior Backend Developer · PHP &amp; Laravel</div>
+        <p class="lead">
+          5+ years architecting production backends that move real money and orchestrate complex workflows — from greenfield <b>Laravel 13 modular monoliths</b> and double-entry financial ledgers to zero-downtime upgrades and <b>1,485+ automated tests</b>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="Navid_Mirtorabi_EU_CV.pdf" download>
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download EU CV (PDF)
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/namirma" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
+            LinkedIn
+          </a>
+          <button class="btn btn-ghost" type="button" onclick="copyText('navidmirtorabi1@gmail.com', 'Email copied: navidmirtorabi1@gmail.com')">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Copy Email
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Engineering Console -->
+      <div class="console-card">
+        <div class="console-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <div class="console-tabs" role="tablist">
+            <button class="ctab active" type="button" onclick="switchConsole('test', this)">artisan test</button>
+            <button class="ctab" type="button" onclick="switchConsole('code', this)">WalletLock.php</button>
+            <button class="ctab" type="button" onclick="switchConsole('visa', this)">eu-visa.json</button>
+          </div>
+        </div>
+        <div class="console-body">
+          <div class="c-pane active" id="cp-test">
+            <div><span class="t-mut">$</span> <span class="t-hi">php artisan test --ci-gates</span></div>
+            <br />
+            <div><span class="t-ok">PASS</span>  Elite Zone (Laravel 13) ······· <span class="t-hi">900+ tests</span></div>
+            <div><span class="t-ok">PASS</span>  Befarman Fleet (Laravel 12) ····· <span class="t-hi">320+ tests</span></div>
+            <div><span class="t-ok">PASS</span>  Amlak-Daran (Laravel 13) ······ <span class="t-hi">265 tests (2,285 assertions)</span></div>
+            <br />
+            <div><span class="t-kw">CI Gates:</span> Larastan · Laravel Pint · OpenAPI 3 · composer audit</div>
+            <div><span class="t-ok">Security:</span> <span class="t-str">0 critical dependency advisories</span></div>
+          </div>
+          <div class="c-pane" id="cp-code">
+<pre style="margin:0; font:inherit;"><span class="t-kw">DB::transaction</span>(<span class="t-kw">function</span> () <span class="t-kw">use</span> (<span class="t-str">$walletId</span>, <span class="t-str">$amount</span>, <span class="t-str">$idempotencyKey</span>) {
+    <span class="t-str">$wallet</span> = Wallet::<span class="t-hi">whereKey</span>(<span class="t-str">$walletId</span>)
+        -&gt;<span class="t-ok">lockForUpdate</span>()
+        -&gt;<span class="t-hi">firstOrFail</span>();
+
+    <span class="t-kw">throw_if</span>(<span class="t-str">$wallet</span>-&gt;balance &lt; <span class="t-str">$amount</span>, InsufficientFunds::<span class="t-kw">class</span>);
+
+    <span class="t-str">$wallet</span>-&gt;<span class="t-hi">ledgerEntries</span>()-&gt;<span class="t-hi">firstOrCreate</span>(
+        [<span class="t-str">'idempotency_key'</span> =&gt; <span class="t-str">$idempotencyKey</span>],
+        [<span class="t-str">'debit'</span> =&gt; <span class="t-str">$amount</span>]
+    );
+});</pre>
+          </div>
+          <div class="c-pane" id="cp-visa">
+<pre style="margin:0; font:inherit;">{
+  <span class="t-kw">"relocation"</span>: <span class="t-str">"Open to EU (On-site / Hybrid)"</span>,
+  <span class="t-kw">"netherlands"</span>: <span class="t-str">"IND HSM (&lt;30 reduced salary floor)"</span>,
+  <span class="t-kw">"germany"</span>: <span class="t-str">"EU Blue Card IT §18g(2) + §81a fast-track"</span>,
+  <span class="t-kw">"sweden"</span>: <span class="t-str">"Standard Work Permit (~30d processing)"</span>,
+  <span class="t-kw">"cs_degree_barrier"</span>: <span class="t-ok">false</span>,
+  <span class="t-kw">"notice_period"</span>: <span class="t-str">"4 weeks"</span>
+}</pre>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi"><div class="num">5<span>+</span></div><div class="lbl">Years in production backend engineering</div></div>
-      <div class="kpi"><div class="num">580<span>+</span></div><div class="lbl">REST API endpoints led in one platform</div></div>
-      <div class="kpi"><div class="num">1,485<span>+</span></div><div class="lbl">Automated tests across 3 codebases</div></div>
-      <div class="kpi"><div class="num">2<span>×</span></div><div class="lbl">Zero-downtime upgrades (L8→12 &amp; L10→13)</div></div>
+    <!-- Bento Grid -->
+    <div class="bento-grid">
+      <div class="bento spot-card">
+        <div class="bento-num">1,485<span>+</span></div>
+        <div class="bento-lbl">Automated tests across 3 codebases</div>
+        <div class="test-bar" title="900+ Elite Zone · 320+ Befarman · 265 Amlak-Daran"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+        <div class="bento-mini">900+ · 320+ · 265 assertions verified</div>
+      </div>
+      <div class="bento spot-card">
+        <div class="bento-num">580<span>+</span></div>
+        <div class="bento-lbl">REST API endpoints led in one platform</div>
+        <div class="bento-mini">Storefront · Back Office · Supplier Portal</div>
+      </div>
+      <div class="bento spot-card">
+        <div class="bento-num">2<span>×</span></div>
+        <div class="bento-lbl">Zero-downtime major upgrades</div>
+        <div class="bento-mini">Laravel 8 → 12 &amp; 10 → 13 (0 criticals)</div>
+      </div>
+      <div class="bento spot-card">
+        <div class="bento-num">5<span>+ yrs</span></div>
+        <div class="bento-lbl">Production backend architecture</div>
+        <div class="bento-mini">PropTech · FinTech · B2B · Canada Remote</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture Diagram -->
+  <section class="sec" id="architecture">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">System Design Blueprint</div>
+        <h2 class="sec-title">Modular Monolith &amp; Financial Concurrency Flow</h2>
+      </div>
+    </div>
+    <div class="arch-wrap">
+      <svg class="arch-svg" viewBox="0 0 980 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6" />
+          </marker>
+        </defs>
+        <!-- Node 1 -->
+        <rect x="8" y="34" width="166" height="128" rx="12" fill="#111c33" stroke="#14b8a6" stroke-opacity="0.45" />
+        <text x="91" y="64" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">CLIENT LAYER</text>
+        <text x="91" y="92" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Web &amp; Portals</text>
+        <text x="91" y="116" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Vue 3 · React · Mobile</text>
+        <text x="91" y="138" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">OpenAPI 3 Contracts</text>
+
+        <line x1="174" y1="98" x2="210" y2="98" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)" />
+
+        <!-- Node 2 -->
+        <rect x="214" y="34" width="176" height="128" rx="12" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.4" />
+        <text x="302" y="64" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SECURITY &amp; AUTH</text>
+        <text x="302" y="92" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Gateway &amp; SSO</text>
+        <text x="302" y="116" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Cross-Service JWT SSO</text>
+        <text x="302" y="138" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Sanctum · Passport · RBAC</text>
+
+        <line x1="390" y1="98" x2="426" y2="98" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)" />
+
+        <!-- Node 3 -->
+        <rect x="430" y="24" width="214" height="148" rx="12" fill="#0f2537" stroke="#5eead4" stroke-width="1.5" />
+        <text x="537" y="54" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">LARAVEL 13 / PHP 8.4</text>
+        <text x="537" y="84" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">Modular Monolith</text>
+        <text x="537" y="110" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Actions · DTOs · Repositories</text>
+        <text x="537" y="132" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">State Machines · RFQ · Booking</text>
+        <text x="537" y="154" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11">preventLazyLoading(true)</text>
+
+        <line x1="644" y1="98" x2="680" y2="98" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)" />
+
+        <!-- Node 4 -->
+        <rect x="684" y="34" width="286" height="128" rx="12" fill="#111c33" stroke="#14b8a6" stroke-opacity="0.45" />
+        <text x="827" y="64" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ATOMIC DATA &amp; CI GATES</text>
+        <text x="827" y="92" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">MySQL 8 · Redis · S3 · CI</text>
+        <text x="827" y="116" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Double-Entry Ledger + lockForUpdate()</text>
+        <text x="827" y="138" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">PHPUnit 12 · Larastan · Pint · Docker</text>
+      </svg>
+      <div class="arch-caption">
+        <div><b>1. Concurrency-Safe Money</b>Atomic <code>DB::transaction</code> + row-level pessimistic locking eliminate wallet double-spend races and negative balances under concurrent checkout or RFQ awards.</div>
+        <div><b>2. Bounded Domain Modules</b>Strict separation via Actions, DTOs, Specifications, and Repositories keeps 580+ endpoints maintainable across multi-year upgrades.</div>
+        <div><b>3. Automated Quality Gates</b>Every merge request ships behind isolated test suites (1,485+ tests), Larastan static analysis, Pint formatting, and dependency audits.</div>
+      </div>
     </div>
   </section>
 
@@ -548,7 +846,7 @@
     </div>
 
     <div class="exp-list">
-      <article class="exp-card current">
+      <article class="exp-card current spot-card">
         <div class="exp-top">
           <div>
             <div class="exp-role">Laravel Specialist</div>
@@ -566,7 +864,7 @@
         </div>
       </article>
 
-      <article class="exp-card current">
+      <article class="exp-card current spot-card">
         <div class="exp-top">
           <div>
             <div class="exp-role">Backend Developer (Contract)</div>
@@ -584,7 +882,7 @@
         </div>
       </article>
 
-      <article class="exp-card">
+      <article class="exp-card spot-card">
         <div class="exp-top">
           <div>
             <div class="exp-role">Senior Backend Developer</div>
@@ -603,7 +901,7 @@
         </div>
       </article>
 
-      <article class="exp-card">
+      <article class="exp-card spot-card">
         <div class="exp-top">
           <div>
             <div class="exp-role">Software Developer (Contract)</div>
@@ -636,7 +934,7 @@
     </div>
 
     <div class="proj-grid">
-      <div class="proj-card" data-cat="oss">
+      <div class="proj-card spot-card" data-cat="oss">
         <div>
           <div class="proj-head">
             <div class="proj-title">ElitezoneBackend</div>
@@ -648,7 +946,7 @@
         <div class="chips"><span class="chip">Laravel 13</span><span class="chip">PHP 8.4</span><span class="chip">MySQL</span><span class="chip">RBAC</span><span class="chip">PHPUnit 11</span></div>
       </div>
 
-      <div class="proj-card" data-cat="priv">
+      <div class="proj-card spot-card" data-cat="priv">
         <div>
           <div class="proj-head">
             <div class="proj-title">Amlak-Daran Modular Monolith</div>
@@ -659,7 +957,7 @@
         <div class="chips"><span class="chip">Laravel 13</span><span class="chip">Modular Monolith</span><span class="chip">JWT SSO</span><span class="chip">S3</span><span class="chip">OpenAPI 3</span></div>
       </div>
 
-      <div class="proj-card" data-cat="priv">
+      <div class="proj-card spot-card" data-cat="priv">
         <div>
           <div class="proj-head">
             <div class="proj-title">Befarman Fleet &amp; Wallet Overhaul</div>
@@ -670,7 +968,7 @@
         <div class="chips"><span class="chip">Laravel 12</span><span class="chip">Security Audit</span><span class="chip">lockForUpdate</span><span class="chip">320+ Tests</span></div>
       </div>
 
-      <div class="proj-card" data-cat="oss">
+      <div class="proj-card spot-card" data-cat="oss">
         <div>
           <div class="proj-head">
             <div class="proj-title">laravel-vue-ecommerce</div>
@@ -682,7 +980,7 @@
         <div class="chips"><span class="chip">Laravel 11</span><span class="chip">Vue 3</span><span class="chip">Tailwind CSS</span><span class="chip">Pest</span></div>
       </div>
 
-      <div class="proj-card" data-cat="oss">
+      <div class="proj-card spot-card" data-cat="oss">
         <div>
           <div class="proj-head">
             <div class="proj-title">laravel11-react-ecommerce</div>
@@ -694,7 +992,7 @@
         <div class="chips"><span class="chip">Laravel 11</span><span class="chip">React</span><span class="chip">Stripe</span><span class="chip">Sanctum</span></div>
       </div>
 
-      <div class="proj-card" data-cat="oss">
+      <div class="proj-card spot-card" data-cat="oss">
         <div>
           <div class="proj-head">
             <div class="proj-title">elitezone-frontend</div>
@@ -717,34 +1015,34 @@
       </div>
     </div>
     <div class="stack-grid">
-      <div class="stack-card">
+      <div class="stack-card spot-card">
         <h3>Core Backend</h3>
         <div class="stack-tags"><span>PHP 8.4</span><span>Laravel 8–13</span><span>RESTful APIs</span><span>OpenAPI 3 / Swagger</span><span>Eloquent ORM</span><span>Queues &amp; Workers</span></div>
       </div>
-      <div class="stack-card">
+      <div class="stack-card spot-card">
         <h3>Architecture &amp; Auth</h3>
         <div class="stack-tags"><span>Modular Monolith</span><span>DDD / Actions / DTOs</span><span>JWT SSO</span><span>Sanctum</span><span>Passport</span><span>RBAC / Policies</span><span>Financial Ledgers</span></div>
       </div>
-      <div class="stack-card">
+      <div class="stack-card spot-card">
         <h3>Databases &amp; Concurrency</h3>
         <div class="stack-tags"><span>MySQL 8</span><span>PostgreSQL</span><span>Redis</span><span>DB::transaction</span><span>lockForUpdate</span><span>N+1 / Index Tuning</span></div>
       </div>
-      <div class="stack-card">
+      <div class="stack-card spot-card">
         <h3>Testing &amp; Security</h3>
         <div class="stack-tags"><span>PHPUnit 12</span><span>Pest</span><span>Mockery</span><span>Larastan / PHPStan</span><span>Laravel Pint</span><span>OWASP Top 10</span><span>IDOR &amp; PII Audits</span></div>
       </div>
-      <div class="stack-card">
+      <div class="stack-card spot-card">
         <h3>DevOps &amp; Cloud</h3>
         <div class="stack-tags"><span>Docker</span><span>Linux</span><span>Nginx / Apache</span><span>S3 Object Storage</span><span>GitLab CI</span><span>GitHub Actions</span><span>Supervisor</span></div>
       </div>
-      <div class="stack-card">
+      <div class="stack-card spot-card">
         <h3>Frontend &amp; Data</h3>
         <div class="stack-tags"><span>Vue 3</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Python</span><span>Pandas</span><span>Streamlit</span><span>Plotly</span></div>
       </div>
     </div>
   </section>
 
-  <!-- EU Visa Readiness -->
+  <!-- Interactive EU Visa Readiness Switcher -->
   <section class="sec" id="eu-visa">
     <div class="sec-head">
       <div>
@@ -752,33 +1050,32 @@
         <h2 class="sec-title">EU Relocation &amp; Visa Readiness</h2>
       </div>
     </div>
-    <div class="visa-grid">
-      <div class="visa-card">
-        <div class="visa-country">Netherlands</div>
-        <div class="visa-scheme">IND Highly Skilled Migrant (&lt;30)</div>
-        <ul>
-          <li><b>No CS degree rule:</b> Eligibility is based on Recognised Sponsor contract &amp; salary.</li>
-          <li><b>Under-30 threshold advantage:</b> Qualifies for the reduced statutory IND salary floor.</li>
-          <li><b>Fast processing:</b> Typically 2–4 weeks IND decision for Recognised Sponsors.</li>
-        </ul>
+    <div class="visa-shell">
+      <div class="visa-tabs">
+        <div class="vtab-group">
+          <button class="vtab active" type="button" onclick="switchVisa('nl', this)">Netherlands · IND HSM (&lt;30)</button>
+          <button class="vtab" type="button" onclick="switchVisa('de', this)">Germany · Blue Card IT §18g(2)</button>
+          <button class="vtab" type="button" onclick="switchVisa('se', this)">Sweden · Work Permit</button>
+        </div>
+        <button class="btn btn-ghost" type="button" onclick="copyVisaSummary()">Copy HR Visa Summary</button>
       </div>
-      <div class="visa-card">
-        <div class="visa-country">Germany</div>
-        <div class="visa-scheme">EU Blue Card IT §18g(2) / §6 BeschV</div>
-        <ul>
-          <li><b>No CS degree barrier:</b> 5+ years documented IT experience satisfies §18g(2) AufenthG.</li>
-          <li><b>Fast-track §81a ready:</b> Familiar with Vorabzustimmung pre-approval workflow.</li>
-          <li><b>Language progress:</b> Professional English; German A1/A2 progressing to B1.</li>
-        </ul>
+
+      <div class="visa-pane active" id="vp-nl">
+        <div class="vmetric"><div class="vk">Legal Scheme</div><div class="vv">IND Highly Skilled Migrant (&lt;30)</div><p>No Computer Science degree-matching rule; eligibility is based on an IND Recognised Sponsor contract.</p></div>
+        <div class="vmetric"><div class="vk">Under-30 Floor Advantage</div><div class="vv">€4,357/mo Base (2026)</div><p>Reduced statutory threshold for applicants under 30 (excl. 8% holiday allowance, subject to 2027 indexation).</p></div>
+        <div class="vmetric"><div class="vk">Processing Speed</div><div class="vv">2–4 Weeks IND Decision</div><p>Online filing by Recognised Sponsor, followed by MVV visa sticker pickup in Tehran.</p></div>
       </div>
-      <div class="visa-card">
-        <div class="visa-country">Sweden</div>
-        <div class="visa-scheme">Standard Skilled Work Permit</div>
-        <ul>
-          <li><b>Experience-based:</b> No Computer Science degree-match requirement.</li>
-          <li><b>Fast turnaround:</b> Migrationsverket processes most complete filings in ~30 days.</li>
-          <li><b>Cross-stack fit:</b> Laravel APIs paired with Vue 3 / React &amp; Python analytics.</li>
-        </ul>
+
+      <div class="visa-pane" id="vp-de">
+        <div class="vmetric"><div class="vk">Legal Scheme</div><div class="vv">EU Blue Card IT (§18g(2))</div><p>5+ years documented IT experience satisfies §18g(2) AufenthG or §6 BeschV without requiring a CS degree.</p></div>
+        <div class="vmetric"><div class="vk">2027 Statutory Floor</div><div class="vv">€48,108.60 / Year</div><p>Comfortable alignment with market senior PHP/Laravel compensation; fast-track §81a Vorabzustimmung ready.</p></div>
+        <div class="vmetric"><div class="vk">Language &amp; PR Path</div><div class="vv">German A1/A2 → B1</div><p>Professional English (remote Canadian team history); actively progressing German toward B1 (21-month PR path).</p></div>
+      </div>
+
+      <div class="visa-pane" id="vp-se">
+        <div class="vmetric"><div class="vk">Legal Scheme</div><div class="vv">Standard Skilled Work Permit</div><p>Experience-based work permit with no Computer Science degree-matching barrier.</p></div>
+        <div class="vmetric"><div class="vk">Statutory Floor</div><div class="vv">34,470 SEK / Month</div><p>Meets statutory threshold with strong margin inside Stockholm senior backend engineering bands.</p></div>
+        <div class="vmetric"><div class="vk">Processing Speed</div><div class="vv">~30 Days Migrationsverket</div><p>Over 80% of complete skilled filings decided within ~30 days, with digital passport check supported.</p></div>
       </div>
     </div>
   </section>
@@ -811,35 +1108,84 @@
       <h2>Looking for a Senior PHP / Laravel Backend Engineer?</h2>
       <p>Ready to interview for relocation roles across the Netherlands, Germany, and Sweden.</p>
     </div>
-    <div class="cta-row" style="margin-bottom: 0;">
+    <div class="cta-row">
       <a class="btn btn-primary" href="Navid_Mirtorabi_EU_CV.pdf" download>Download EU CV (PDF)</a>
       <a class="btn btn-ghost" href="mailto:navidmirtorabi1@gmail.com">Send Email</a>
     </div>
   </div>
 </footer>
 
-<div class="toast" id="toast">Email copied: navidmirtorabi1@gmail.com</div>
+<div class="toast" id="toast">Copied to clipboard</div>
 
 <script>
+  let activeVisa = 'nl';
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+  }
+
+  function switchConsole(id, btn) {
+    document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.c-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('cp-' + id).classList.add('active');
+  }
+
+  function switchVisa(country, btn) {
+    activeVisa = country;
+    document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.visa-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('vp-' + country).classList.add('active');
+  }
+
+  function copyVisaSummary() {
+    const texts = {
+      nl: 'Navid Mirtorabi — Netherlands IND Highly Skilled Migrant (<30): No CS degree match required, reduced under-30 salary floor (2026 baseline €4,357/mo excl. 8% holiday allowance), ~2–4 weeks IND decision for Recognised Sponsors. Notice: 4 weeks.',
+      de: 'Navid Mirtorabi — Germany EU Blue Card IT (§18g(2) AufenthG): 5+ years documented IT experience (no CS degree required), 2027 threshold €48,108.60/yr, §81a accelerated pre-approval ready, English professional + German A1/A2 progressing to B1. Notice: 4 weeks.',
+      se: 'Navid Mirtorabi — Sweden Standard Work Permit: No CS degree match required, statutory floor 34,470 SEK/mo, ~30-day Migrationsverket processing with digital passport check. Notice: 4 weeks.'
+    };
+    copyText(texts[activeVisa], 'HR visa summary copied to clipboard');
+  }
+
   function filterProjects(cat, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.querySelectorAll('.proj-card').forEach(card => {
-      if (cat === 'all' || card.dataset.cat === cat) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
+      card.classList.toggle('hidden', !(cat === 'all' || card.dataset.cat === cat));
     });
   }
 
-  function copyEmail() {
-    navigator.clipboard.writeText('navidmirtorabi1@gmail.com').then(() => {
+  function copyText(value, msg) {
+    navigator.clipboard.writeText(value).then(() => {
       const t = document.getElementById('toast');
+      t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      setTimeout(() => t.classList.remove('show'), 2300);
     });
   }
+
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  const sections = ['overview', 'architecture', 'experience', 'projects', 'eu-visa'];
+  window.addEventListener('scroll', () => {
+    let cur = 'overview';
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 140) cur = id;
+    }
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }, { passive: true });
 </script>
 
 </body>
