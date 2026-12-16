@@ -1,1335 +1,943 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Navid Mirtorabi — Senior Backend Developer</title>
+  <meta name="theme-color" content="#FAFAF9" />
+  <title>Navid Mirtorabi - Senior Backend Engineer (PHP &amp; Laravel)</title>
   <link rel="canonical" href="https://namirma.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%235eead4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='800' fill='%23042f2e'%3ENM%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Senior PHP & Laravel Backend Developer (5+ yrs) · Modular monoliths, financial ledgers, 580+ APIs & 1,485+ automated tests · Open to EU relocation." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23FAFAF9'%3ENM%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Navid Mirtorabi, backend software engineer working in PHP, Laravel, SQL, and React/Vue. 5+ years of production experience, 0 days notice, open to European relocation." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://namirma.github.io/" />
-  <meta property="og:title" content="Navid Mirtorabi — Senior Backend Developer" />
-  <meta property="og:description" content="Senior PHP & Laravel Backend Developer (5+ yrs) · Modular monoliths, financial ledgers, 580+ APIs & 1,485+ automated tests · Open to EU relocation." />
+  <meta property="og:title" content="Navid Mirtorabi - Senior Backend Engineer (PHP &amp; Laravel)" />
+  <meta property="og:description" content="Backend software engineer building PHP and Laravel APIs, financial ledgers, and booking engines. Available immediately for EU relocation." />
   <meta property="og:image" content="https://namirma.github.io/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Navid Mirtorabi — Senior Backend Developer" />
-  <meta name="twitter:description" content="Senior PHP & Laravel Backend Developer (5+ yrs) · Modular monoliths, financial ledgers, 580+ APIs & 1,485+ automated tests · Open to EU relocation." />
+  <meta name="twitter:title" content="Navid Mirtorabi - Senior Backend Engineer" />
+  <meta name="twitter:description" content="PHP &amp; Laravel backend engineer (5+ yrs). Financial ledgers, legacy upgrades, and automated test suites." />
   <meta name="twitter:image" content="https://namirma.github.io/og-card.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070d1a;
-      --bg-dot: rgba(148, 163, 184, 0.14);
-      --nav-bg: rgba(7, 13, 26, 0.84);
-      --surface: #0f172a;
-      --surface-2: #15213b;
-      --code-bg: #0a1120;
-      --border: rgba(148, 163, 184, 0.17);
-      --border-hover: rgba(94, 234, 212, 0.45);
-      --ink: #f8fafc;
-      --body: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #0f766e;
-      --accent-bright: #14b8a6;
-      --accent-soft: #5eead4;
-      --accent-bg: rgba(15, 118, 110, 0.18);
-      --chip-bg: rgba(255, 255, 255, 0.045);
-      --spotlight: rgba(20, 184, 166, 0.12);
-      --shadow: 0 22px 50px rgba(2, 6, 23, 0.48);
-      --maxw: 1140px;
+      color-scheme: light;
+      --paper: #FAFAF9;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6B7280;
+      --rule: #E5E7EB;
+      --rule-strong: #D1D5DB;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --code-bg: #111827;
+      --code-header: #1F2937;
+      --code-ink: #F3F4F6;
+      --code-muted: #9CA3AF;
+      --maxw: 980px;
     }
 
-    html[data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-dot: rgba(15, 23, 42, 0.09);
-      --nav-bg: rgba(248, 250, 252, 0.88);
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --code-bg: #0b1324;
-      --border: #dfe6ee;
-      --border-hover: rgba(15, 118, 110, 0.45);
-      --ink: #0f172a;
-      --body: #334155;
-      --muted: #64748b;
-      --accent: #0f766e;
-      --accent-bright: #0d9488;
-      --accent-soft: #0f766e;
-      --accent-bg: #ecfdf8;
-      --chip-bg: #f1f5f9;
-      --spotlight: rgba(15, 118, 110, 0.08);
-      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: hidden; scroll-behavior: smooth; }
+    @media (pointer: fine) {
+      html { overscroll-behavior: none; }
+    }
     body {
-      overflow-x: hidden;
+      margin: 0;
       width: 100%;
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(900px 460px at 8% -4%, rgba(20, 184, 166, 0.12), transparent 60%),
-        radial-gradient(760px 420px at 94% 4%, rgba(56, 189, 248, 0.08), transparent 55%),
-        radial-gradient(var(--bg-dot) 1px, transparent 1px);
-      background-size: auto, auto, 24px 24px;
+      max-width: 100vw;
+      background-color: var(--paper);
       color: var(--body);
-      line-height: 1.62;
-      font-size: 15.5px;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: clip;
     }
 
-    a { color: inherit; text-decoration: none; }
-    code {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 0.87em;
-      color: var(--accent-soft);
-      background: var(--accent-bg);
-      padding: 0.1em 0.38em;
-      border-radius: 5px;
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 100;
+      text-decoration: none;
     }
-    .container { max-width: var(--maxw); width: 100%; margin: 0 auto; padding: 0 24px; }
+    .skip-link:focus { left: 16px; }
 
-    /* ---------- Top Navigation ---------- */
-    nav.topbar {
+    a, button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.12);
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Navigation */
+    header.site-header {
       position: sticky;
       top: 0;
-      z-index: 60;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
+      z-index: 40;
+      background: rgba(250, 250, 249, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
     }
-    .nav-inner {
+    .nav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 66px;
-      gap: 14px;
+      min-height: 64px;
+      gap: 20px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
+    .site-name {
+      font-weight: 600;
+      font-size: 15px;
       color: var(--ink);
-      letter-spacing: -0.02em;
-      min-width: 0;
-    }
-    .brand-badge {
-      width: 33px;
-      height: 33px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #042f2e;
-      background: linear-gradient(135deg, #14b8a6, #5eead4);
-      flex-shrink: 0;
+      text-decoration: none;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 13.5px;
-      font-weight: 600;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
       color: var(--muted);
+      text-decoration: none;
+      padding: 6px 0;
+      transition: color 150ms ease;
     }
-    .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color 0.16s, border-color 0.16s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent-soft); border-bottom-color: var(--accent-bright); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.nav-cv {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-links a.nav-cv:hover { color: var(--accent-hover); }
 
-    .theme-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--chip-bg);
+    /* Hero */
+    .hero {
+      padding: clamp(56px, 9vw, 104px) 0 clamp(48px, 7vw, 76px);
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 900px) {
+      .hero {
+        min-height: calc(100vh - 65px);
+        display: flex;
+        align-items: center;
+      }
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
       color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: border-color 0.16s, transform 0.16s;
+      max-width: 18ch;
+      text-wrap: balance;
     }
-    .theme-btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
-    .theme-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
+    .hero-lede {
+      margin: 24px 0 0;
+      font-size: clamp(1.06rem, 1.8vw, 1.2rem);
+      line-height: 1.62;
+      color: var(--body);
+      max-width: 62ch;
+    }
+    .hero-meta {
+      margin: 24px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 14px;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 17px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13.5px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.34);
-    }
-    .btn-primary:hover { box-shadow: 0 10px 28px rgba(20, 184, 166, 0.45); }
-    .btn-ghost {
-      background: var(--chip-bg);
-      border-color: var(--border);
-      color: var(--ink);
-    }
-    .btn-ghost:hover { border-color: var(--border-hover); }
-    .btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* ---------- Spotlight Card Mixin ---------- */
-    .spot-card {
-      position: relative;
-      overflow: hidden;
-    }
-    .spot-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-    .spot-card:hover::before { opacity: 1; }
-
-    /* ---------- Split Hero ---------- */
-    .hero { padding: 48px 0 36px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
-      gap: 26px;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      max-width: 100%;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-bg);
-      border: 1px solid rgba(94, 234, 212, 0.32);
-      color: var(--accent-soft);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 500;
-      margin-bottom: 16px;
-    }
-    .pulse {
-      width: 8px;
-      height: 8px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #2dd4bf;
-      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
-    }
-    .hero h1 {
-      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.035em;
-      line-height: 1.07;
-      margin-bottom: 10px;
-    }
-    .hero .subtitle {
-      font-size: clamp(1.05rem, 1.9vw, 1.3rem);
-      font-weight: 600;
-      color: var(--accent-soft);
-      margin-bottom: 14px;
-    }
-    .hero .lead {
-      font-size: 15.5px;
-      color: var(--body);
-      margin-bottom: 22px;
-    }
-    .hero .lead b { color: var(--ink); font-weight: 650; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .cta-row .btn { padding: 9px 14px; font-size: 13px; gap: 7px; white-space: nowrap; }
-
-    /* ---------- Hero Interactive Console ---------- */
-    .console-card {
-      background: var(--code-bg);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      min-width: 0;
-      color: #cbd5e1;
-    }
-    .console-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      flex-wrap: wrap;
-    }
-    .win-dots { display: flex; gap: 6px; align-items: center; }
-    .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-    .win-dots i:nth-child(1) { background: #ef4444; }
-    .win-dots i:nth-child(2) { background: #f59e0b; }
-    .win-dots i:nth-child(3) { background: #10b981; }
-    .console-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .ctab {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: #94a3b8;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 7px;
-      padding: 4px 10px;
+      line-height: 1.2;
+      border-radius: 6px;
+      text-decoration: none;
       cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
     }
-    .ctab.active {
-      color: #5eead4;
-      background: rgba(15, 118, 110, 0.24);
-      border-color: rgba(94, 234, 212, 0.35);
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
     }
-    .console-body {
-      padding: 16px 18px;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 11.8px;
-      line-height: 1.62;
-      overflow-x: auto;
-      min-height: 235px;
+    .btn-primary:hover {
+      background: #1F2937;
+      border-color: #1F2937;
     }
-    .c-pane { display: none; }
-    .c-pane.active { display: block; }
-    .c-cmd { margin-bottom: 10px; }
-    .c-row {
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+    .text-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(29, 78, 216, 0.35);
+      padding: 6px 4px;
+      transition: color 150ms ease, text-decoration-color 150ms ease;
+    }
+    .text-link:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+    .copy-feedback {
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--accent);
+      min-height: 18px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: clamp(48px, 6.5vw, 76px) 0;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 76px;
+    }
+    section.block:last-of-type { border-bottom: none; }
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
-      padding: 5px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
     }
-    .c-suite { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-    .c-stat { color: #f8fafc; font-weight: 600; white-space: nowrap; }
-    .c-meta { margin-top: 11px; display: grid; gap: 3px; font-size: 11.4px; }
-    .t-ok { color: #34d399; font-weight: 600; }
-    .t-kw { color: #38bdf8; }
-    .t-str { color: #5eead4; }
-    .t-mut { color: #64748b; }
-    .t-hi { color: #f8fafc; font-weight: 600; }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .section-note {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0;
+    }
 
-    /* ---------- Bento Highlights ---------- */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .bento {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 18px 20px;
-      min-width: 0;
+    /* Editorial Work Index (No SaaS card grids) */
+    .work-list {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
-    .bento:hover { border-color: var(--border-hover); }
-    .bento-num {
-      font-size: 27px;
-      font-weight: 800;
+    .work-item {
+      display: grid;
+      grid-template-columns: minmax(210px, 28%) 1fr;
+      gap: 18px 40px;
+      padding: 28px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .work-item:first-child { padding-top: 4px; border-top: none; }
+    .work-meta h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
       color: var(--ink);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      letter-spacing: -0.015em;
     }
-    .bento-num span { color: var(--accent-bright); }
-    .bento-lbl { font-size: 12.8px; color: var(--muted); margin-top: 4px; margin-bottom: 10px; }
-    .test-bar {
+    .work-period {
+      margin-top: 4px;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .work-stack {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .work-links {
+      margin-top: 12px;
       display: flex;
-      height: 7px;
-      border-radius: 999px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .work-body p {
+      margin: 0 0 12px;
+      max-width: 64ch;
+    }
+    .work-body p:last-child { margin-bottom: 0; }
+    .work-facts {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      max-width: 64ch;
+    }
+    .work-facts li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .work-facts li:last-child { margin-bottom: 0; }
+    .inline-code {
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 0.87em;
+      background: #F3F4F6;
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Interactive Code Patterns Inspector (TasteSkill real-artifact moment) */
+    .code-shell {
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
       overflow: hidden;
-      background: rgba(148, 163, 184, 0.16);
+      background: var(--code-bg);
+      max-width: 100%;
+    }
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--code-header);
+      border-bottom: 1px solid #374151;
+      padding: 0 8px;
       gap: 2px;
     }
-    .test-bar i.s1 { width: 60%; background: #0f766e; }
-    .test-bar i.s2 { width: 22%; background: #14b8a6; }
-    .test-bar i.s3 { width: 18%; background: #5eead4; }
-    .bento-mini {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.3px;
-      color: var(--accent-soft);
-      margin-top: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .code-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #D1D5DB;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease;
     }
-
-    /* ---------- Sections ---------- */
-    section.sec { padding: 44px 0; border-top: 1px solid var(--border); }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
+    .code-tab:hover { color: #FFFFFF; }
+    .code-tab[aria-selected="true"] {
+      color: #FFFFFF;
+      border-bottom-color: #60A5FA;
     }
-    .sec-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-soft);
-      margin-bottom: 5px;
+    .code-panel {
+      display: none;
+      padding: 20px 22px 22px;
+      max-width: 100%;
     }
-    .sec-title {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.02em;
+    .code-panel.is-active { display: block; }
+    .code-context {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #D1D5DB;
+      max-width: 68ch;
+      line-height: 1.55;
     }
-
-    /* ---------- Architecture SVG Showcase ---------- */
-    .arch-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .arch-canvas {
-      background: #0a1120;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 14px 12px;
+    .code-panel pre {
+      margin: 0;
+      max-width: 100%;
       overflow-x: auto;
-    }
-    .arch-svg { width: 100%; min-width: 720px; height: auto; display: block; }
-    .arch-caption {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
       font-size: 13px;
+      line-height: 1.62;
+      color: var(--code-ink);
+      tab-size: 4;
     }
-    .arch-caption b { color: var(--ink); display: block; margin-bottom: 2px; }
+    .tok-kw { color: #93C5FD; }
+    .tok-fn { color: #FDE68A; }
+    .tok-str { color: #86EFAC; }
+    .tok-cm { color: #9CA3AF; }
+    .tok-ty { color: #C4B5FD; }
 
-    /* ---------- Experience Timeline ---------- */
-    .exp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .exp-card {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      transition: border-color 0.2s ease;
+    /* Experience Table */
+    .history-list {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
     }
-    .exp-card:hover { border-color: var(--border-hover); }
-    .exp-card.current { border-left: 3px solid var(--accent-bright); }
-    .exp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-bottom: 10px;
+    .history-list tr {
+      border-top: 1px solid var(--rule);
     }
-    .exp-role { font-size: 17.5px; font-weight: 700; color: var(--ink); }
-    .exp-co { font-size: 14px; color: var(--accent-soft); font-weight: 600; margin-top: 2px; }
-    .exp-co span { color: var(--muted); font-weight: 400; }
-    .exp-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent-soft);
-      background: var(--accent-bg);
-      border: 1px solid rgba(94, 234, 212, 0.26);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .history-list tr:first-child { border-top: none; }
+    .history-list td {
+      padding: 16px 12px 16px 0;
+      vertical-align: top;
+      font-size: 15px;
     }
-    .exp-bullets { list-style: none; display: grid; gap: 7px; margin-bottom: 13px; }
-    .exp-bullets li { position: relative; padding-left: 18px; font-size: 14px; color: var(--body); }
-    .exp-bullets li::before { content: "→"; position: absolute; left: 0; color: var(--accent-bright); font-weight: 700; }
-    .exp-bullets b { color: var(--ink); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--accent-soft);
-      background: var(--accent-bg);
-      border: 1px solid rgba(94, 234, 212, 0.24);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    /* ---------- Projects Filter & Cards ---------- */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      background: var(--chip-bg);
+    .history-list td.col-date {
+      width: 175px;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 13px;
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--accent-bg);
-      border-color: rgba(94, 234, 212, 0.45);
-      color: var(--accent-soft);
-    }
-    .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .proj-card {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-    .proj-card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
-    .proj-card.hidden { display: none; }
-    .proj-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .proj-title { font-size: 16.5px; font-weight: 700; color: var(--ink); }
-    .proj-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
       white-space: nowrap;
+      padding-top: 18px;
     }
-    .proj-badge.oss { color: var(--accent-soft); background: var(--accent-bg); border: 1px solid rgba(94, 234, 212, 0.3); }
-    .proj-badge.priv { color: var(--muted); background: var(--chip-bg); border: 1px solid var(--border); }
-    .proj-desc { font-size: 13.8px; color: var(--body); }
-    .proj-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      font-size: 13px;
+    .history-list td.col-role {
+      width: 270px;
+    }
+    .history-role {
       font-weight: 600;
-      color: var(--accent-soft);
-    }
-    .proj-link:hover { text-decoration: underline; }
-
-    /* ---------- Stack Grid ---------- */
-    .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .stack-card {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-    .stack-card h3 {
-      font-size: 12.5px;
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-soft);
-      margin-bottom: 10px;
-    }
-    .stack-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .stack-tags span {
-      font-size: 12.5px;
       color: var(--ink);
-      background: var(--chip-bg);
-      border: 1px solid var(--border);
-      padding: 4px 9px;
-      border-radius: 6px;
+    }
+    .history-co {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .history-list td.col-summary {
+      color: var(--body);
+      padding-right: 0;
     }
 
-    /* ---------- Interactive EU Visa Switcher ---------- */
-    .visa-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .visa-tabs {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .vtab-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .vtab {
-      background: var(--chip-bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .vtab.active {
-      background: var(--accent-bg);
-      color: var(--accent-soft);
-      border-color: rgba(94, 234, 212, 0.45);
-    }
-    .visa-pane { display: none; }
-    .visa-pane.active {
+    /* Practical Relocation & Contact Spec Grid */
+    .spec-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 48px;
     }
-    .vmetric {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 17px;
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
     }
-    .vmetric .vk {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-      margin-bottom: 4px;
+    .spec-table tr {
+      border-top: 1px solid var(--rule);
     }
-    .vmetric .vv { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-    .vmetric p { font-size: 13px; color: var(--body); }
+    .spec-table tr:first-child { border-top: none; }
+    .spec-table th, .spec-table td {
+      padding: 12px 0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14.5px;
+    }
+    .spec-table th {
+      width: 148px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-right: 16px;
+    }
+    .spec-table td {
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .spec-note {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--body);
+      max-width: 48ch;
+    }
 
-    /* ---------- Education & Footer ---------- */
-    .edu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .edu-card {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .edu-card h3 { font-size: 15.5px; color: var(--ink); font-weight: 700; }
-    .edu-card p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
-    .lang-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-
-    footer { border-top: 1px solid var(--border); padding: 36px 0 42px; margin-top: 20px; }
-    .footer-card {
-      background: linear-gradient(135deg, var(--accent-bg), var(--surface));
-      border: 1px solid var(--border-hover);
-      border-radius: 18px;
-      padding: 26px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .footer-card h2 { font-size: 21px; font-weight: 800; color: var(--ink); }
-    .footer-card p { font-size: 14px; color: var(--body); margin-top: 4px; }
-    .footer-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      margin-top: 18px;
-      padding: 0 4px;
-      font-size: 12.5px;
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 28px 0 40px;
+      font-size: 13.5px;
       color: var(--muted);
     }
-    .footer-meta-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; }
-    .footer-meta-links a:hover { color: var(--accent-soft); }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 90;
-      background: #0f766e;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
     }
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr); }
-      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .proj-grid, .stack-grid, .edu-grid, .visa-pane.active, .arch-caption { grid-template-columns: minmax(0, 1fr); }
-      .nav-links { display: none; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
     }
-    @media (max-width: 560px) {
-      .container { padding: 0 16px; max-width: 100%; }
-      .nav-inner { height: 58px; gap: 8px; }
-      .brand { font-size: 14px; gap: 8px; }
-      .brand-badge { width: 28px; height: 28px; font-size: 11px; }
-      .nav-actions .btn { padding: 7px 10px; font-size: 11.5px; gap: 5px; }
-      .status-pill { display: flex; width: 100%; font-size: 11px; padding: 7px 12px; border-radius: 12px; }
-      .hero { padding: 28px 0 24px; }
-      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .bento { padding: 13px; }
-      .bento-num { font-size: 21px; }
-      .bento-mini { white-space: normal; font-size: 10.5px; }
-      .c-row { flex-direction: column; gap: 2px; }
-      .exp-card, .proj-card, .stack-card, .edu-card, .visa-shell { padding: 16px; }
-      .footer-card { padding: 18px; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 780px) {
+      .wrap { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links .hide-sm { display: none; }
+      .work-item { grid-template-columns: 1fr; gap: 14px; }
+      .work-item > *, .spec-grid > * { min-width: 0; }
+      .history-list, .history-list tbody, .history-list tr, .history-list td {
+        display: block;
+        width: 100%;
+      }
+      .history-list tr { padding: 14px 0; }
+      .history-list td { padding: 3px 0; }
+      .history-list td.col-date { width: auto; padding-top: 0; }
+      .history-list td.col-role { width: auto; }
+      .spec-grid { grid-template-columns: 1fr; gap: 28px; }
+      .spec-table th { width: 110px; }
+      .code-panel { padding: 16px; }
+      .code-panel pre { font-size: 12px; }
+    }
+    @media (max-width: 520px) {
+      .nav-links .hide-xs { display: none; }
+      .hero-actions .btn { width: 100%; }
+      .hero-meta { flex-direction: column; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="topbar">
-  <div class="container nav-inner">
-    <a href="#" class="brand">
-      <span class="brand-badge">NM</span>
-      <span>Navid Mirtorabi</span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#overview" class="active">Overview</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#eu-visa">EU Visa</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="site-name" href="#top" translate="no">Navid Mirtorabi</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#code" class="hide-sm">Code</a></li>
+          <li><a href="#history" class="hide-xs">History</a></li>
+          <li><a href="#relocation" class="hide-xs">Relocation</a></li>
+          <li><a class="nav-cv" href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="nav-actions">
-      <button class="theme-btn" id="themeBtn" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle Dark/Light Theme" onclick="toggleTheme()">
-        <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-      </button>
-      <a class="btn btn-primary" href="Navid_Mirtorabi_CV.pdf" download="Navid_Mirtorabi_CV.pdf">
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Resume (PDF)
-      </a>
-    </div>
-  </div>
-</nav>
+  </header>
 
-<main class="container">
-
-  <!-- Split Hero -->
-  <section class="hero" id="overview">
-    <div class="hero-grid">
-      <div>
-        <div class="status-pill">
-          <span class="pulse"></span>
-          Open to EU Relocation · Visa Sponsorship Eligible (NL · DE · SE)
-        </div>
-        <h1>Navid Mirtorabi</h1>
-        <div class="subtitle">Senior Backend Developer · PHP &amp; Laravel</div>
-        <p class="lead">
-          5+ years architecting production backends that move real money and orchestrate complex workflows — from greenfield <b>Laravel 13 modular monoliths</b> and double-entry financial ledgers to zero-downtime upgrades and <b>1,485+ automated tests</b>.
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap">
+        <h1>Backend software engineer working in PHP and Laravel.</h1>
+        <p class="hero-lede">
+          For the past five years I have built B2B marketplaces, accounting ledgers, and booking systems in PHP, Laravel, and MySQL, alongside React and Vue interfaces when teams need full-stack delivery. My recent contracts wrapped up in December 2026, so I have 0 days notice and am looking to join an engineering team in the Netherlands, Germany, or Sweden.
         </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="Navid_Mirtorabi_CV.pdf" download="Navid_Mirtorabi_CV.pdf">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download Resume (PDF)
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/namirma" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-            GitHub
-          </a>
-          <a class="btn btn-ghost" href="https://linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
-            LinkedIn
-          </a>
-          <button class="btn btn-ghost" type="button" onclick="copyText('navidmirtorabi1@gmail.com', 'Email copied: navidmirtorabi1@gmail.com')">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Copy Email
-          </button>
+        <div class="hero-meta">
+          <span><strong>Location:</strong> Isfahan, Iran (UTC+3:30)</span>
+          <span><strong>Notice:</strong> Immediate (0 days)</span>
+          <span><strong>Visa:</strong> NL IND HSM (&lt;30) / DE Blue Card IT &sect;18g(2)</span>
         </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">Download Backend CV</a>
+          <a class="btn btn-secondary" href="Navid_Mirtorabi_FullStack_CV.pdf" target="_blank" rel="noopener">Download Full-Stack CV</a>
+          <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy email</button>
+          <a class="text-link" href="https://github.com/namirma" target="_blank" rel="noopener" translate="no">GitHub</a>
+          <a class="text-link" href="https://www.linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener" translate="no">LinkedIn</a>
+        </div>
+        <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></div>
       </div>
+    </section>
 
-      <!-- Interactive Engineering Console -->
-      <div class="console-card">
-        <div class="console-bar">
-          <div class="win-dots"><i></i><i></i><i></i></div>
-          <div class="console-tabs" role="tablist">
-            <button class="ctab active" type="button" onclick="switchConsole('test', this)">artisan test</button>
-            <button class="ctab" type="button" onclick="switchConsole('code', this)">WalletLock.php</button>
-            <button class="ctab" type="button" onclick="switchConsole('visa', this)">eu-visa.json</button>
-          </div>
+    <section id="work" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected production work</h2>
+          <p class="section-note">Three commercial systems I owned or modernized, with the concrete constraints behind each one.</p>
         </div>
-        <div class="console-body">
-          <div class="c-pane active" id="cp-test">
-            <div class="c-cmd"><span class="t-mut">$</span> <span class="t-hi">php artisan test --ci-gates</span></div>
-            <div class="c-row"><span class="c-suite"><span class="t-ok">PASS</span> <span>Elite Zone (Laravel 13)</span></span><span class="c-stat">900+ tests</span></div>
-            <div class="c-row"><span class="c-suite"><span class="t-ok">PASS</span> <span>Befarman Fleet (Laravel 12)</span></span><span class="c-stat">320+ tests</span></div>
-            <div class="c-row"><span class="c-suite"><span class="t-ok">PASS</span> <span>Amlak-Daran (Laravel 13)</span></span><span class="c-stat">265 tests · 2,285 assertions</span></div>
-            <div class="c-meta">
-              <div><span class="t-kw">CI Gates:</span> Larastan · Laravel Pint · OpenAPI 3 · Audit</div>
-              <div><span class="t-ok">Security:</span> <span class="t-str">0 critical dependency advisories</span></div>
+
+        <div class="work-list">
+          <article class="work-item">
+            <div class="work-meta">
+              <h3>Elite Zone B2B Marketplace</h3>
+              <div class="work-period">Saze Software Group &middot; 2021 - 2026</div>
+              <div class="work-stack" translate="no">PHP 8.4, Laravel 10-13, MySQL 8, Redis, React 18, TypeScript, Vue 3, Larastan, GitHub Actions</div>
+              <div class="work-links">
+                <a class="text-link" href="https://github.com/namirma/ElitezoneBackend" target="_blank" rel="noopener">Backend repo</a>
+                <a class="text-link" href="https://github.com/namirma/elitezone-frontend" target="_blank" rel="noopener">Frontend repo</a>
+              </div>
             </div>
+            <div class="work-body">
+              <p>
+                A multi-vendor B2B commerce platform where buyers place split orders across multiple suppliers and settlements involve credit limits, commissions, VAT invoices, and partial returns.
+              </p>
+              <ul class="work-facts">
+                <li>Owned the core Laravel backend across 110+ database models and 580+ REST endpoints serving the React 18 / TypeScript storefront, Vue admin suite, and supplier portal.</li>
+                <li>Built the double-entry debt ledger, customer and supplier wallets, online payment gateway integrations, and e-invoicing workflows.</li>
+                <li>Upgraded the live codebase from Laravel 10 to 13 and kept regressions in check with 900+ automated tests and Larastan static analysis in GitHub Actions.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <div class="work-meta">
+              <h3>Befarman Fleet &amp; Booking Upgrade</h3>
+              <div class="work-period">Befarman (Lexoya) &middot; Sep - Nov 2026</div>
+              <div class="work-stack" translate="no">PHP 7.4 to 8.4, Laravel 8 to 12, MySQL, PHPUnit, OWASP Hardening</div>
+            </div>
+            <div class="work-body">
+              <p>
+                A fixed-scope remote contract on a live car-rental platform that was stuck on PHP 7.4 and Laravel 8 with minimal test coverage and recurring wallet balance bugs under concurrent booking requests.
+              </p>
+              <ul class="work-facts">
+                <li>Patched IDOR endpoints, authorization gaps, PII exposure, OTP brute-force issues, and a wallet double-spend race condition using database transactions and <span class="inline-code" translate="no">lockForUpdate</span>.</li>
+                <li>Completed a four-version upgrade (Laravel 8 / PHP 7.4 to Laravel 12 / PHP 8.4) with zero downtime across 40+ reviewed pull requests.</li>
+                <li>Expanded automated PHPUnit tests from 36 to 320+ and delivered the new multi-branch booking engine handling deposits and cancellation penalties.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <div class="work-meta">
+              <h3>Amlak-Daran Construction Platform</h3>
+              <div class="work-period">Niko Shamim Sepahan &middot; Nov - Dec 2026</div>
+              <div class="work-stack" translate="no">PHP 8.4, Laravel 13, OpenAPI 3, JWT SSO, S3, GitLab CI, PHPUnit 12</div>
+            </div>
+            <div class="work-body">
+              <p>
+                A fixed-scope greenfield contract to lay down the initial backend architecture for a PropTech and construction procurement platform before handing it over to the internal team.
+              </p>
+              <ul class="work-facts">
+                <li>Structured the Laravel 13 codebase as a modular monolith (Actions, DTOs, Repositories, Specifications) with OpenAPI 3 specs validated in GitLab CI.</li>
+                <li>Built the 10-stage construction lifecycle state machine, a 3-level material catalog (185+ categories), atomic RFQ supplier awarding, and a 12-table specialist portal.</li>
+                <li>Implemented cross-service JWT SSO with idempotent profile sync, OTP login with SMS failover and rate limiting, N+1 query guards, and 265 PHPUnit tests (2,285 assertions).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How I structure backend code</h2>
+          <p class="section-note">Three recurring patterns from my PHP 8.4 production work. Use arrow keys or click to switch tabs.</p>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-tabs" role="tablist" aria-label="Backend code examples">
+            <button type="button" class="code-tab" role="tab" id="tab-lock" aria-selected="true" aria-controls="panel-lock" translate="no">WalletDebitAction.php</button>
+            <button type="button" class="code-tab" role="tab" id="tab-rfq" aria-selected="false" aria-controls="panel-rfq" tabindex="-1" translate="no">AwardRfqAction.php</button>
+            <button type="button" class="code-tab" role="tab" id="tab-upgrade" aria-selected="false" aria-controls="panel-upgrade" tabindex="-1" translate="no">UpgradePlaybook.md</button>
           </div>
-          <div class="c-pane" id="cp-code">
-<pre style="margin:0; font:inherit;"><span class="t-kw">DB::transaction</span>(<span class="t-kw">function</span> () <span class="t-kw">use</span> (<span class="t-str">$walletId</span>, <span class="t-str">$amount</span>, <span class="t-str">$idempotencyKey</span>) {
-    <span class="t-str">$wallet</span> = Wallet::<span class="t-hi">whereKey</span>(<span class="t-str">$walletId</span>)
-        -&gt;<span class="t-ok">lockForUpdate</span>()
-        -&gt;<span class="t-hi">firstOrFail</span>();
 
-    <span class="t-kw">throw_if</span>(<span class="t-str">$wallet</span>-&gt;balance &lt; <span class="t-str">$amount</span>, InsufficientFunds::<span class="t-kw">class</span>);
+          <div class="code-panel is-active" role="tabpanel" id="panel-lock" aria-labelledby="tab-lock">
+            <p class="code-context">
+              Stopping wallet double-spend bugs under parallel checkout requests: lock the wallet row inside a single transaction, reject duplicates with an idempotency key, and write an immutable ledger row before updating the cached balance.
+            </p>
+            <pre translate="no"><code><span class="tok-kw">final readonly class</span> <span class="tok-ty">DebitWalletAction</span>
+{
+    <span class="tok-kw">public function</span> <span class="tok-fn">execute</span>(<span class="tok-ty">DebitWalletData</span> $data): <span class="tok-ty">LedgerEntry</span>
+    {
+        <span class="tok-kw">return</span> DB::<span class="tok-fn">transaction</span>(<span class="tok-kw">function</span> () <span class="tok-kw">use</span> ($data): <span class="tok-ty">LedgerEntry</span> {
+            <span class="tok-kw">if</span> ($existing = LedgerEntry::<span class="tok-fn">where</span>(<span class="tok-str">'idempotency_key'</span>, $data->idempotencyKey)-><span class="tok-fn">first</span>()) {
+                <span class="tok-kw">return</span> $existing;
+            }
 
-    <span class="t-str">$wallet</span>-&gt;<span class="t-hi">ledgerEntries</span>()-&gt;<span class="t-hi">firstOrCreate</span>(
-        [<span class="t-str">'idempotency_key'</span> =&gt; <span class="t-str">$idempotencyKey</span>],
-        [<span class="t-str">'debit'</span> =&gt; <span class="t-str">$amount</span>]
-    );
-});</pre>
-          </div>
-          <div class="c-pane" id="cp-visa">
-<pre style="margin:0; font:inherit;">{
-  <span class="t-kw">"relocation"</span>: <span class="t-str">"Open to EU (On-site / Hybrid)"</span>,
-  <span class="t-kw">"netherlands"</span>: <span class="t-str">"IND HSM (&lt;30 reduced salary floor)"</span>,
-  <span class="t-kw">"germany"</span>: <span class="t-str">"EU Blue Card IT §18g(2) + §81a fast-track"</span>,
-  <span class="t-kw">"sweden"</span>: <span class="t-str">"Standard Work Permit (~30d processing)"</span>,
-  <span class="t-kw">"cs_degree_barrier"</span>: <span class="t-ok">false</span>,
-  <span class="t-kw">"notice_period"</span>: <span class="t-str">"4 weeks"</span>
-}</pre>
-          </div>
-        </div>
-      </div>
-    </div>
+            $wallet = Wallet::<span class="tok-fn">whereKey</span>($data->walletId)-><span class="tok-fn">lockForUpdate</span>()-><span class="tok-fn">firstOrFail</span>();
 
-    <!-- Bento Grid -->
-    <div class="bento-grid">
-      <div class="bento spot-card">
-        <div>
-          <div class="bento-num">1,485<span>+</span></div>
-          <div class="bento-lbl">Automated tests across 3 codebases</div>
-          <div class="test-bar" title="900+ Elite Zone · 320+ Befarman · 265 Amlak-Daran"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
-        </div>
-        <div class="bento-mini">900+ · 320+ · 265 tests passing</div>
-      </div>
-      <div class="bento spot-card">
-        <div>
-          <div class="bento-num">580<span>+</span></div>
-          <div class="bento-lbl">REST API endpoints led in one platform</div>
-        </div>
-        <div class="bento-mini">Storefront · Admin · Supplier API</div>
-      </div>
-      <div class="bento spot-card">
-        <div>
-          <div class="bento-num">2<span>×</span></div>
-          <div class="bento-lbl">Zero-downtime Laravel upgrades</div>
-        </div>
-        <div class="bento-mini">8→12 &amp; 10→13 · 0 criticals</div>
-      </div>
-      <div class="bento spot-card">
-        <div>
-          <div class="bento-num">5<span>+ yrs</span></div>
-          <div class="bento-lbl">Production backend architecture</div>
-        </div>
-        <div class="bento-mini">PropTech · FinTech · B2B · Remote</div>
-      </div>
-    </div>
-  </section>
+            <span class="tok-kw">if</span> ($wallet->balance_minor &lt; $data->amountMinor) {
+                <span class="tok-kw">throw new</span> <span class="tok-ty">InsufficientFundsException</span>($wallet->id, $data->amountMinor);
+            }
 
-  <!-- Architecture Diagram -->
-  <section class="sec" id="architecture">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">System Design Blueprint</div>
-        <h2 class="sec-title">Modular Monolith &amp; Financial Concurrency Flow</h2>
-      </div>
-    </div>
-    <div class="arch-wrap">
-      <div class="arch-canvas">
-      <svg class="arch-svg" viewBox="0 0 980 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6" />
-          </marker>
-        </defs>
-        <!-- Node 1 -->
-        <rect x="8" y="34" width="166" height="128" rx="12" fill="#111c33" stroke="#14b8a6" stroke-opacity="0.45" />
-        <text x="91" y="64" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">CLIENT LAYER</text>
-        <text x="91" y="92" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Web &amp; Portals</text>
-        <text x="91" y="116" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Vue 3 · React · Mobile</text>
-        <text x="91" y="138" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">OpenAPI 3 Contracts</text>
+            $entry = $wallet-><span class="tok-fn">entries</span>()-><span class="tok-fn">create</span>([
+                <span class="tok-str">'idempotency_key'</span> => $data->idempotencyKey,
+                <span class="tok-str">'direction'</span>       => <span class="tok-str">'debit'</span>,
+                <span class="tok-str">'amount_minor'</span>    => $data->amountMinor,
+                <span class="tok-str">'reference_type'</span>  => $data->referenceType,
+                <span class="tok-str">'reference_id'</span>    => $data->referenceId,
+            ]);
 
-        <line x1="174" y1="98" x2="210" y2="98" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)" />
+            $wallet-><span class="tok-fn">decrement</span>(<span class="tok-str">'balance_minor'</span>, $data->amountMinor);
 
-        <!-- Node 2 -->
-        <rect x="214" y="34" width="176" height="128" rx="12" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.4" />
-        <text x="302" y="64" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SECURITY &amp; AUTH</text>
-        <text x="302" y="92" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Gateway &amp; SSO</text>
-        <text x="302" y="116" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Cross-Service JWT SSO</text>
-        <text x="302" y="138" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Sanctum · Passport · RBAC</text>
-
-        <line x1="390" y1="98" x2="426" y2="98" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)" />
-
-        <!-- Node 3 -->
-        <rect x="430" y="24" width="214" height="148" rx="12" fill="#0f2537" stroke="#5eead4" stroke-width="1.5" />
-        <text x="537" y="54" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">LARAVEL 13 / PHP 8.4</text>
-        <text x="537" y="84" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">Modular Monolith</text>
-        <text x="537" y="110" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Actions · DTOs · Repositories</text>
-        <text x="537" y="132" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">State Machines · RFQ · Booking</text>
-        <text x="537" y="154" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11">preventLazyLoading(true)</text>
-
-        <line x1="644" y1="98" x2="680" y2="98" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)" />
-
-        <!-- Node 4 -->
-        <rect x="684" y="34" width="286" height="128" rx="12" fill="#111c33" stroke="#14b8a6" stroke-opacity="0.45" />
-        <text x="827" y="64" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ATOMIC DATA &amp; CI GATES</text>
-        <text x="827" y="92" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">MySQL 8 · Redis · S3 · CI</text>
-        <text x="827" y="116" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Double-Entry Ledger + lockForUpdate()</text>
-        <text x="827" y="138" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">PHPUnit 12 · Larastan · Pint · Docker</text>
-      </svg>
-      </div>
-      <div class="arch-caption">
-        <div><b>1. Concurrency-Safe Money</b>Atomic <code>DB::transaction</code> + row-level pessimistic locking eliminate wallet double-spend races and negative balances under concurrent checkout or RFQ awards.</div>
-        <div><b>2. Bounded Domain Modules</b>Strict separation via Actions, DTOs, Specifications, and Repositories keeps 580+ endpoints maintainable across multi-year upgrades.</div>
-        <div><b>3. Automated Quality Gates</b>Every merge request ships behind isolated test suites (1,485+ tests), Larastan static analysis, Pint formatting, and dependency audits.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section class="sec" id="experience">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Career Timeline</div>
-        <h2 class="sec-title">Production Engineering Experience</h2>
-      </div>
-    </div>
-
-    <div class="exp-list">
-      <article class="exp-card spot-card">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Laravel Specialist (Contract)</div>
-            <div class="exp-co">Niko Shamim Sepahan <span>· Isfahan · PropTech &amp; Construction-Tech (Amlak-Daran)</span></div>
-          </div>
-          <div class="exp-date">NOV 2026 — DEC 2026</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Architected a greenfield <b>Laravel 13 / PHP 8.4 modular monolith</b> (Actions, DTOs, Repositories, Specifications) with <b>265 PHPUnit tests (2,285 assertions)</b> and OpenAPI 3 documentation in GitLab CI.</li>
-          <li>Built core PropTech and procurement domains: a 10-stage construction lifecycle state machine, a 3-level material catalog (185+ categories), atomic RFQ/supplier quotation awards (<code>lockForUpdate</code>), and a 12-table specialist &amp; workforce portal.</li>
-          <li>Engineered <b>cross-service JWT SSO</b> and idempotent profile synchronization across platform APIs, hardened OTP authentication with SMS failover and composite rate limiting, enforced <code>preventLazyLoading</code>, and integrated S3 media storage.</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Laravel 13</span><span class="chip">PHP 8.4</span><span class="chip">Modular Monolith</span><span class="chip">JWT SSO</span><span class="chip">S3 Storage</span><span class="chip">PHPUnit 12</span><span class="chip">GitLab CI</span>
-        </div>
-      </article>
-
-      <article class="exp-card spot-card">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Backend Developer (Contract)</div>
-            <div class="exp-co">Befarman (Lexoya) <span>· Remote · Car-rental &amp; fleet management platform</span></div>
-          </div>
-          <div class="exp-date">SEP 2026 — NOV 2026</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Led a <b>full production security audit</b> and remediated broken access control, IDORs, customer PII exposure, OTP brute-force gaps, and a concurrent wallet double-spend race condition (<code>DB::transaction</code> + <code>lockForUpdate</code>).</li>
-          <li>Upgraded the live codebase across four major versions from <b>Laravel 8 / PHP 7.4 to Laravel 12 / PHP 8.4</b> with zero downtime, cutting dependency advisories from 108 (6 critical) to zero critical.</li>
-          <li>Expanded automated test coverage nearly <b>9× (36 → 320+ PHPUnit tests)</b>, shipped <b>40+ reviewed pull requests</b>, and designed the new <b>booking engine</b> (deposits, cancellation penalties, branch assignment).</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Laravel 8 → 12</span><span class="chip">PHP 8.4</span><span class="chip">Passport</span><span class="chip">MySQL</span><span class="chip">Docker</span><span class="chip">GitLab CI</span>
-        </div>
-      </article>
-
-      <article class="exp-card spot-card">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Senior Backend Developer</div>
-            <div class="exp-co">Saze Software Group <span>· Isfahan · Elite Zone B2B Marketplace</span></div>
-          </div>
-          <div class="exp-date">JUL 2021 — SEP 2026</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Owned the production backend across <b>110+ data models and 580+ REST API endpoints</b> powering the web storefront, back office, and supplier portal.</li>
-          <li>Architected the <b>financial core</b>: customer/supplier wallets, double-entry debt ledger, multi-party supplier settlements with VAT and commissions, online payment gateways, and tax-compliant e-invoicing.</li>
-          <li>Redesigned the <b>order lifecycle</b> (multi-leg shipping, returns, damage claims, debt settlement) and delivered a <b>supplier self-service portal</b> protected by granular RBAC policies.</li>
-          <li>Upgraded <b>Laravel 10 to 13</b>, built a <b>900+ automated test suite</b> gated in GitHub Actions CI (Larastan, audits, API contracts), and built a <b>Python / Streamlit analytics dashboard</b> (KPIs &amp; RFM customer segments).</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Laravel 13</span><span class="chip">PHP 8.3</span><span class="chip">MySQL 8</span><span class="chip">Queues</span><span class="chip">PHPUnit</span><span class="chip">Larastan</span><span class="chip">Python / Streamlit</span>
-        </div>
-      </article>
-
-      <article class="exp-card spot-card">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Software Developer (Contract)</div>
-            <div class="exp-co">SpidTech Inc. <span>· Vancouver, Canada (Remote)</span></div>
-          </div>
-          <div class="exp-date">FEB 2021 — JUL 2021</div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Built AutoLISP and Python automation tools for structural-engineering CAD drafting and refactored legacy computational scripts, collaborating directly in English with the Canadian engineering team.</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">AutoLISP</span><span class="chip">CAD Automation</span><span class="chip">Remote English Team</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="sec" id="projects">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Selected Work</div>
-        <h2 class="sec-title">Open-Source Repositories &amp; Production Systems</h2>
-      </div>
-      <div class="filter-bar" role="tablist">
-        <button class="filter-btn active" type="button" onclick="filterProjects('all', this)">All (6)</button>
-        <button class="filter-btn" type="button" onclick="filterProjects('oss', this)">Public GitHub (4)</button>
-        <button class="filter-btn" type="button" onclick="filterProjects('priv', this)">Production Case Studies (2)</button>
-      </div>
-    </div>
-
-    <div class="proj-grid">
-      <div class="proj-card spot-card" data-cat="oss">
-        <div>
-          <div class="proj-head">
-            <div class="proj-title">ElitezoneBackend</div>
-            <span class="proj-badge oss">Public Repo</span>
-          </div>
-          <p class="proj-desc">B2B construction-materials marketplace API (Laravel 13, PHP 8.4) featuring 580+ endpoints, double-entry wallet &amp; escrow ledger, multi-persona RBAC (Laratrust + Sanctum OTP), order state machine, and PHPUnit suite.</p>
-          <a class="proj-link" href="https://github.com/namirma/ElitezoneBackend" target="_blank" rel="noopener">View repository on GitHub →</a>
-        </div>
-        <div class="chips"><span class="chip">Laravel 13</span><span class="chip">PHP 8.4</span><span class="chip">MySQL</span><span class="chip">RBAC</span><span class="chip">PHPUnit 11</span></div>
-      </div>
-
-      <div class="proj-card spot-card" data-cat="priv">
-        <div>
-          <div class="proj-head">
-            <div class="proj-title">Amlak-Daran Modular Monolith</div>
-            <span class="proj-badge priv">Private Production</span>
-          </div>
-          <p class="proj-desc">Greenfield PropTech &amp; construction procurement backend (Laravel 13 / PHP 8.4): 10-stage civil construction state machine, 185+ category material catalog, atomic RFQ bidding, cross-service JWT SSO, S3 storage, and 265 PHPUnit tests.</p>
-        </div>
-        <div class="chips"><span class="chip">Laravel 13</span><span class="chip">Modular Monolith</span><span class="chip">JWT SSO</span><span class="chip">S3</span><span class="chip">OpenAPI 3</span></div>
-      </div>
-
-      <div class="proj-card spot-card" data-cat="priv">
-        <div>
-          <div class="proj-head">
-            <div class="proj-title">Befarman Fleet &amp; Wallet Overhaul</div>
-            <span class="proj-badge priv">Private Production</span>
-          </div>
-          <p class="proj-desc">Four-version zero-downtime upgrade (Laravel 8 → 12, PHP 7.4 → 8.4), full OWASP/IDOR remediation, pessimistic locking against wallet double-spend races, 320+ PHPUnit tests, and multi-tier booking engine.</p>
-        </div>
-        <div class="chips"><span class="chip">Laravel 12</span><span class="chip">Security Audit</span><span class="chip">lockForUpdate</span><span class="chip">320+ Tests</span></div>
-      </div>
-
-      <div class="proj-card spot-card" data-cat="oss">
-        <div>
-          <div class="proj-head">
-            <div class="proj-title">laravel-vue-ecommerce</div>
-            <span class="proj-badge oss">Public Repo</span>
-          </div>
-          <p class="proj-desc">Modular full-stack e-commerce REST API and Vue 3 + Vite admin backoffice SPA featuring Sanctum authentication, Tailwind CSS, Chart.js reporting, and automated Pest tests.</p>
-          <a class="proj-link" href="https://github.com/namirma/laravel-vue-ecommerce" target="_blank" rel="noopener">View repository on GitHub →</a>
-        </div>
-        <div class="chips"><span class="chip">Laravel 11</span><span class="chip">Vue 3</span><span class="chip">Tailwind CSS</span><span class="chip">Pest</span></div>
-      </div>
-
-      <div class="proj-card spot-card" data-cat="oss">
-        <div>
-          <div class="proj-head">
-            <div class="proj-title">laravel11-react-ecommerce</div>
-            <span class="proj-badge oss">Public Repo</span>
-          </div>
-          <p class="proj-desc">E-commerce platform combining a Laravel 11 REST API, React frontend, Sanctum token authentication, Stripe checkout integration, and PHPUnit tests.</p>
-          <a class="proj-link" href="https://github.com/namirma/laravel11-react-ecommerce" target="_blank" rel="noopener">View repository on GitHub →</a>
-        </div>
-        <div class="chips"><span class="chip">Laravel 11</span><span class="chip">React</span><span class="chip">Stripe</span><span class="chip">Sanctum</span></div>
-      </div>
-
-      <div class="proj-card spot-card" data-cat="oss">
-        <div>
-          <div class="proj-head">
-            <div class="proj-title">elitezone-frontend</div>
-            <span class="proj-badge oss">Public Repo</span>
-          </div>
-          <p class="proj-desc">React &amp; TypeScript web storefront for the EliteZone B2B construction-materials marketplace with Leaflet location mapping and REST API integration.</p>
-          <a class="proj-link" href="https://github.com/namirma/elitezone-frontend" target="_blank" rel="noopener">View repository on GitHub →</a>
-        </div>
-        <div class="chips"><span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">Leaflet</span><span class="chip">REST APIs</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tech Stack -->
-  <section class="sec" id="stack">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Capabilities</div>
-        <h2 class="sec-title">Technical Architecture &amp; Stack</h2>
-      </div>
-    </div>
-    <div class="stack-grid">
-      <div class="stack-card spot-card">
-        <h3>Core Backend</h3>
-        <div class="stack-tags"><span>PHP 8.4</span><span>Laravel 8–13</span><span>RESTful APIs</span><span>OpenAPI 3 / Swagger</span><span>Eloquent ORM</span><span>Queues &amp; Workers</span></div>
-      </div>
-      <div class="stack-card spot-card">
-        <h3>Architecture &amp; Auth</h3>
-        <div class="stack-tags"><span>Modular Monolith</span><span>DDD / Actions / DTOs</span><span>JWT SSO</span><span>Sanctum</span><span>Passport</span><span>RBAC / Policies</span><span>Financial Ledgers</span></div>
-      </div>
-      <div class="stack-card spot-card">
-        <h3>Databases &amp; Concurrency</h3>
-        <div class="stack-tags"><span>MySQL 8</span><span>PostgreSQL</span><span>Redis</span><span>DB::transaction</span><span>lockForUpdate</span><span>N+1 / Index Tuning</span></div>
-      </div>
-      <div class="stack-card spot-card">
-        <h3>Testing &amp; Security</h3>
-        <div class="stack-tags"><span>PHPUnit 12</span><span>Pest</span><span>Mockery</span><span>Larastan / PHPStan</span><span>Laravel Pint</span><span>OWASP Top 10</span><span>IDOR &amp; PII Audits</span></div>
-      </div>
-      <div class="stack-card spot-card">
-        <h3>DevOps &amp; Cloud</h3>
-        <div class="stack-tags"><span>Docker</span><span>Linux</span><span>Nginx / Apache</span><span>S3 Object Storage</span><span>GitLab CI</span><span>GitHub Actions</span><span>Supervisor</span></div>
-      </div>
-      <div class="stack-card spot-card">
-        <h3>Frontend &amp; Data</h3>
-        <div class="stack-tags"><span>Vue 3</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Python</span><span>Pandas</span><span>Streamlit</span><span>Plotly</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive EU Visa Readiness Switcher -->
-  <section class="sec" id="eu-visa">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">For European Hiring &amp; People Teams</div>
-        <h2 class="sec-title">EU Relocation &amp; Visa Readiness</h2>
-      </div>
-    </div>
-    <div class="visa-shell">
-      <div class="visa-tabs">
-        <div class="vtab-group">
-          <button class="vtab active" type="button" onclick="switchVisa('nl', this)">Netherlands · IND HSM (&lt;30)</button>
-          <button class="vtab" type="button" onclick="switchVisa('de', this)">Germany · Blue Card IT §18g(2)</button>
-          <button class="vtab" type="button" onclick="switchVisa('se', this)">Sweden · Work Permit</button>
-        </div>
-        <button class="btn btn-ghost" type="button" onclick="copyVisaSummary()">Copy HR Visa Summary</button>
-      </div>
-
-      <div class="visa-pane active" id="vp-nl">
-        <div class="vmetric"><div class="vk">Legal Scheme</div><div class="vv">IND Highly Skilled Migrant (&lt;30)</div><p>No Computer Science degree-matching rule; eligibility is based on an IND Recognised Sponsor contract.</p></div>
-        <div class="vmetric"><div class="vk">Under-30 Floor Advantage</div><div class="vv">€4,357/mo Base (2026)</div><p>Reduced statutory threshold for applicants under 30 (excl. 8% holiday allowance, subject to 2027 indexation).</p></div>
-        <div class="vmetric"><div class="vk">Processing Speed</div><div class="vv">2–4 Weeks IND Decision</div><p>Online filing by Recognised Sponsor, followed by MVV visa sticker pickup in Tehran.</p></div>
-      </div>
-
-      <div class="visa-pane" id="vp-de">
-        <div class="vmetric"><div class="vk">Legal Scheme</div><div class="vv">EU Blue Card IT (§18g(2))</div><p>5+ years documented IT experience satisfies §18g(2) AufenthG or §6 BeschV without requiring a CS degree.</p></div>
-        <div class="vmetric"><div class="vk">2027 Statutory Floor</div><div class="vv">€48,108.60 / Year</div><p>Comfortable alignment with market senior PHP/Laravel compensation; fast-track §81a Vorabzustimmung ready.</p></div>
-        <div class="vmetric"><div class="vk">Language &amp; PR Path</div><div class="vv">German A1/A2 → B1</div><p>Professional English (remote Canadian team history); actively progressing German toward B1 (21-month PR path).</p></div>
-      </div>
-
-      <div class="visa-pane" id="vp-se">
-        <div class="vmetric"><div class="vk">Legal Scheme</div><div class="vv">Standard Skilled Work Permit</div><p>Experience-based work permit with no Computer Science degree-matching barrier.</p></div>
-        <div class="vmetric"><div class="vk">Statutory Floor</div><div class="vv">34,470 SEK / Month</div><p>Meets statutory threshold with strong margin inside Stockholm senior backend engineering bands.</p></div>
-        <div class="vmetric"><div class="vk">Processing Speed</div><div class="vv">~30 Days Migrationsverket</div><p>Over 80% of complete skilled filings decided within ~30 days, with digital passport check supported.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education & Languages -->
-  <section class="sec">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Credentials</div>
-        <h2 class="sec-title">Education &amp; Languages</h2>
-      </div>
-    </div>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <div>
-          <h3>B.Sc. in Petroleum Engineering</h3>
-          <p>Isfahan University of Technology (IUT) · <span style="white-space: nowrap;">2019–2023</span></p>
-        </div>
-        <div class="lang-chips"><span class="chip">Engineering Foundation</span></div>
-      </div>
-      <div class="edu-card">
-        <div>
-          <h3>Data Science Certificate</h3>
-          <p>edX Professional Certificate · 2022</p>
-        </div>
-        <div class="lang-chips"><span class="chip">Python · Analytics · ML</span></div>
-      </div>
-      <div class="edu-card">
-        <div>
-          <h3>Languages</h3>
-          <p>International engineering collaboration</p>
-        </div>
-        <div class="lang-chips">
-          <span class="chip">Persian · Native</span>
-          <span class="chip">English · Professional</span>
-          <span class="chip">German · A1/A2 → B1</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="container">
-  <div class="footer-card">
-    <div>
-      <h2>Looking for a Senior PHP / Laravel Backend Engineer?</h2>
-      <p>Ready to interview for relocation roles across the Netherlands, Germany, and Sweden.</p>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="Navid_Mirtorabi_CV.pdf" download="Navid_Mirtorabi_CV.pdf">
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Resume (PDF)
-      </a>
-      <a class="btn btn-ghost" href="mailto:navidmirtorabi1@gmail.com">Send Email</a>
-    </div>
-  </div>
-  <div class="footer-meta">
-    <div>© 2026 Navid Mirtorabi · Senior Backend Developer</div>
-    <div class="footer-meta-links">
-      <a href="https://github.com/namirma" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:navidmirtorabi1@gmail.com">Email</a>
-      <a href="#">Back to top ↑</a>
-    </div>
-  </div>
-</footer>
-
-<div class="toast" id="toast">Copied to clipboard</div>
-
-<script>
-  let activeVisa = 'nl';
-
-  function updateThemeIcon(theme) {
-    const icon = document.getElementById('themeIcon');
-    if (!icon) return;
-    if (theme === 'light') {
-      icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-    } else {
-      icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/>';
+            <span class="tok-kw">return</span> $entry;
+        }, attempts: 3);
     }
-  }
+}</code></pre>
+          </div>
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    updateThemeIcon(theme);
-  }
+          <div class="code-panel" role="tabpanel" id="panel-rfq" aria-labelledby="tab-rfq">
+            <p class="code-context">
+              Atomic RFQ supplier awarding in a procurement workflow: lock the request record first so two reviewers cannot accept competing quotes at the same time, then transition state and reject remaining bids in one commit.
+            </p>
+            <pre translate="no"><code><span class="tok-kw">final readonly class</span> <span class="tok-ty">AwardRfqQuotationAction</span>
+{
+    <span class="tok-kw">public function</span> <span class="tok-fn">execute</span>(<span class="tok-kw">int</span> $rfqId, <span class="tok-kw">int</span> $quotationId, <span class="tok-kw">int</span> $actorId): <span class="tok-ty">Rfq</span>
+    {
+        <span class="tok-kw">return</span> DB::<span class="tok-fn">transaction</span>(<span class="tok-kw">function</span> () <span class="tok-kw">use</span> ($rfqId, $quotationId, $actorId): <span class="tok-ty">Rfq</span> {
+            $rfq = Rfq::<span class="tok-fn">whereKey</span>($rfqId)-><span class="tok-fn">lockForUpdate</span>()-><span class="tok-fn">firstOrFail</span>();
 
-  (function initTheme() {
-    const params = new URLSearchParams(window.location.search);
-    const paramTheme = params.get('theme');
-    let saved = null;
-    try { saved = localStorage.getItem('nm_theme'); } catch (_) {}
-    const initial = (paramTheme === 'light' || paramTheme === 'dark') ? paramTheme : (saved === 'light' ? 'light' : 'dark');
-    applyTheme(initial);
-  })();
+            <span class="tok-kw">if</span> ($rfq->status !== RfqStatus::OpenForAward) {
+                <span class="tok-kw">throw new</span> <span class="tok-ty">RfqAlreadyClosedException</span>($rfq->id);
+            }
 
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try { localStorage.setItem('nm_theme', next); } catch (_) {}
-  }
+            $winner = $rfq-><span class="tok-fn">quotations</span>()-><span class="tok-fn">whereKey</span>($quotationId)-><span class="tok-fn">firstOrFail</span>();
+            $winner-><span class="tok-fn">update</span>([<span class="tok-str">'status'</span> => QuotationStatus::Awarded]);
 
-  function switchConsole(id, btn) {
-    document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.c-pane').forEach(p => p.classList.remove('active'));
-    document.getElementById('cp-' + id).classList.add('active');
-  }
+            $rfq-><span class="tok-fn">quotations</span>()-><span class="tok-fn">whereKeyNot</span>($winner->id)
+                -><span class="tok-fn">update</span>([<span class="tok-str">'status'</span> => QuotationStatus::NotSelected]);
 
-  function switchVisa(country, btn) {
-    activeVisa = country;
-    document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.visa-pane').forEach(p => p.classList.remove('active'));
-    document.getElementById('vp-' + country).classList.add('active');
-  }
+            $rfq-><span class="tok-fn">update</span>([
+                <span class="tok-str">'status'</span>              => RfqStatus::Awarded,
+                <span class="tok-str">'awarded_quotation_id'</span> => $winner->id,
+                <span class="tok-str">'awarded_by'</span>          => $actorId,
+            ]);
 
-  function copyVisaSummary() {
-    const texts = {
-      nl: 'Navid Mirtorabi — Netherlands IND Highly Skilled Migrant (<30): No CS degree match required, reduced under-30 salary floor (2026 baseline €4,357/mo excl. 8% holiday allowance), ~2–4 weeks IND decision for Recognised Sponsors. Notice: 4 weeks.',
-      de: 'Navid Mirtorabi — Germany EU Blue Card IT (§18g(2) AufenthG): 5+ years documented IT experience (no CS degree required), 2027 threshold €48,108.60/yr, §81a accelerated pre-approval ready, English professional + German A1/A2 progressing to B1. Notice: 4 weeks.',
-      se: 'Navid Mirtorabi — Sweden Standard Work Permit: No CS degree match required, statutory floor 34,470 SEK/mo, ~30-day Migrationsverket processing with digital passport check. Notice: 4 weeks.'
-    };
-    copyText(texts[activeVisa], 'HR visa summary copied to clipboard');
-  }
-
-  function filterProjects(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.proj-card').forEach(card => {
-      card.classList.toggle('hidden', !(cat === 'all' || card.dataset.cat === cat));
-    });
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2300);
-  }
-
-  function copyText(value, msg) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(value).then(() => showToast(msg)).catch(() => fallbackCopy(value, msg));
-    } else {
-      fallbackCopy(value, msg);
+            <span class="tok-kw">return</span> $rfq-><span class="tok-fn">fresh</span>([<span class="tok-str">'awardedQuotation'</span>]);
+        });
     }
-  }
+}</code></pre>
+          </div>
 
-  function fallbackCopy(value, msg) {
-    const ta = document.createElement('textarea');
-    ta.value = value;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    document.body.removeChild(ta);
-    showToast(msg);
-  }
+          <div class="code-panel" role="tabpanel" id="panel-upgrade" aria-labelledby="tab-upgrade">
+            <p class="code-context">
+              How I approach multi-major Laravel / PHP upgrades without stopping feature delivery (used on Laravel 8 to 12 and Laravel 10 to 13):
+            </p>
+            <pre translate="no"><code><span class="tok-cm"># Step-by-step zero-downtime upgrade sequence</span>
+1. Lock down critical money, auth, and booking paths with feature tests first
+   (e.g. expanded Befarman from 36 to 320+ PHPUnit tests before touching prod).
+2. Add static analysis (PHPStan / Larastan) at a baseline level to catch removed
+   method signatures and PHP 8.x strict type changes early.
+3. Upgrade one major version per branch (8 -> 9 -> 10 -> 11 -> 12), auditing
+   composer packages and replacing abandoned forks in isolated PRs.
+4. Keep database migrations strictly backward-compatible (expand, dual-write,
+   backfill, then contract) so rolling deploys never break in-flight requests.
+5. Run contract and queue smoke tests against staging before flipping traffic.</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  document.querySelectorAll('.spot-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
+    <section id="history" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Work history</h2>
+          <p class="section-note">All contracts completed as of December 2026.</p>
+        </div>
 
-  const sections = ['overview', 'architecture', 'experience', 'projects', 'eu-visa'];
-  function updateActiveNav() {
-    let cur = 'overview';
-    for (const id of sections) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= 140) cur = id;
-    }
-    document.querySelectorAll('#navLinks a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
-    });
-  }
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-</script>
+        <table class="history-list">
+          <tbody>
+            <tr>
+              <td class="col-date">Nov 2026 - Dec 2026</td>
+              <td class="col-role">
+                <div class="history-role">Laravel Consultant (Contract)</div>
+                <div class="history-co">Niko Shamim Sepahan</div>
+              </td>
+              <td class="col-summary">Fixed-scope greenfield contract: Laravel 13 / PHP 8.4 modular monolith, OpenAPI 3 CI, RFQ bidding, JWT SSO, and 265 PHPUnit tests.</td>
+            </tr>
+            <tr>
+              <td class="col-date">Sep 2026 - Nov 2026</td>
+              <td class="col-role">
+                <div class="history-role">Backend Engineer (Contract, Remote)</div>
+                <div class="history-co">Befarman (Lexoya)</div>
+              </td>
+              <td class="col-summary">Fixed-scope modernization contract: security audit, wallet concurrency fix, zero-downtime Laravel 8 to 12 upgrade, 36 to 320+ tests, and booking engine.</td>
+            </tr>
+            <tr>
+              <td class="col-date">Jul 2021 - Sep 2026</td>
+              <td class="col-role">
+                <div class="history-role">Senior Backend &amp; Full-Stack Engineer</div>
+                <div class="history-co">Saze Software Group</div>
+              </td>
+              <td class="col-summary">Five years owning Elite Zone (110+ models, 580+ APIs, double-entry ledger, VAT settlements, React 18 / Vue 3 portals, Laravel 10 to 13, 900+ CI tests).</td>
+            </tr>
+            <tr>
+              <td class="col-date">Feb 2021 - Jul 2021</td>
+              <td class="col-role">
+                <div class="history-role">Software Developer (Contract, Remote)</div>
+                <div class="history-co">SpidTech Inc. (Vancouver, Canada)</div>
+              </td>
+              <td class="col-summary">Python and AutoLISP CAD automation scripts and tooling maintenance in an English-speaking remote team.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
+    <section id="relocation" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Relocation and practical details</h2>
+          <p class="section-note">Everything a European hiring manager or recruiter usually checks before a first call.</p>
+        </div>
+
+        <div class="spec-grid">
+          <div>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Availability</th>
+                  <td>Immediate (0 days notice, all contracts finished)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Netherlands</th>
+                  <td>Eligible for IND Highly Skilled Migrant under 30 (reduced salary threshold, no CS degree required)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Germany</th>
+                  <td>Eligible for EU Blue Card IT (&sect;18g Abs. 2) via 5+ years documented IT experience</td>
+                </tr>
+                <tr>
+                  <th scope="row">Degree</th>
+                  <td>B.Sc. in Petroleum Engineering (Isfahan University of Technology, 2019 - 2023) + edX Data Science (2022)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <p class="spec-note">
+              My day-to-day backend framework is Laravel on PHP 8.4. For Symfony teams, I do not claim years of Symfony-specific bundles, though my code already relies on plain OOP, dependency injection, DTOs, and relational SQL, so ramping up on Symfony is straightforward.
+            </p>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Languages</th>
+                  <td>English (professional), German (A1/A2, studying toward B1), Persian (native)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Email</th>
+                  <td><a class="text-link" href="mailto:navidmirtorabi1@gmail.com" translate="no">navidmirtorabi1@gmail.com</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">Phone</th>
+                  <td translate="no">+98 914 004 3602</td>
+                </tr>
+                <tr>
+                  <th scope="row">Profiles</th>
+                  <td>
+                    <a class="text-link" href="https://github.com/namirma" target="_blank" rel="noopener" translate="no">github.com/namirma</a>,
+                    <a class="text-link" href="https://www.linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener" translate="no">linkedin.com/in/navid-mirtorabi</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span translate="no">Navid Mirtorabi &middot; 2026</span>
+      <div class="footer-links">
+        <a href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">Backend CV</a>
+        <a href="Navid_Mirtorabi_FullStack_CV.pdf" target="_blank" rel="noopener">Full-Stack CV</a>
+        <a href="https://github.com/namirma" target="_blank" rel="noopener" translate="no">GitHub</a>
+        <a href="https://www.linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener" translate="no">LinkedIn</a>
+        <a href="mailto:navidmirtorabi1@gmail.com" translate="no">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById('copy-email-btn');
+      var feedback = document.getElementById('copy-feedback');
+      var email = 'navidmirtorabi1@gmail.com';
+      var resetTimer = null;
+
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', function () {
+          function confirmCopied() {
+            feedback.textContent = 'Copied ' + email;
+            copyBtn.textContent = 'Copied';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              copyBtn.textContent = 'Copy email';
+              feedback.textContent = '';
+            }, 2500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(confirmCopied, function () {
+              feedback.textContent = email;
+            });
+          } else {
+            feedback.textContent = email;
+          }
+        });
+      }
+
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab, moveFocus) {
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls'));
+        });
+        if (moveFocus) {
+          tab.focus();
+        }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activateTab(tabs[(index + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activateTab(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activateTab(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
