@@ -1,45 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FAFAF9" />
+  <meta name="theme-color" content="#F6F7F9" id="meta-theme-color" />
   <title>Navid Mirtorabi - Senior Backend Engineer (PHP &amp; Laravel)</title>
   <link rel="canonical" href="https://namirma.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23FAFAF9'%3ENM%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Navid Mirtorabi, backend software engineer working in PHP, Laravel, SQL, and React/Vue. 5+ years of production experience, 0 days notice, open to European relocation." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F2942'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23F6F7F9'%3ENM%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Navid Mirtorabi, backend software engineer building PHP and Laravel APIs, double-entry financial ledgers, and React/Vue portals. 5+ years production experience, 0 days notice, open to European relocation." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://namirma.github.io/" />
   <meta property="og:title" content="Navid Mirtorabi - Senior Backend Engineer (PHP &amp; Laravel)" />
-  <meta property="og:description" content="Backend software engineer building PHP and Laravel APIs, financial ledgers, and booking engines. Available immediately for EU relocation." />
+  <meta property="og:description" content="PHP &amp; Laravel backend engineer (5+ yrs) specializing in transactional ledgers, zero-downtime upgrades, and automated tests. 0 days notice, open to NL / DE / SE." />
   <meta property="og:image" content="https://namirma.github.io/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Navid Mirtorabi - Senior Backend Engineer" />
-  <meta name="twitter:description" content="PHP &amp; Laravel backend engineer (5+ yrs). Financial ledgers, legacy upgrades, and automated test suites." />
+  <meta name="twitter:title" content="Navid Mirtorabi - Senior Backend Engineer (PHP &amp; Laravel)" />
+  <meta name="twitter:description" content="PHP &amp; Laravel backend engineer (5+ yrs). Financial ledgers, zero-downtime upgrades, and automated CI test suites." />
   <meta name="twitter:image" content="https://namirma.github.io/og-card.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
-      --paper: #FAFAF9;
+      --bg: #F6F7F9;
       --surface: #FFFFFF;
-      --ink: #111827;
-      --body: #374151;
-      --muted: #6B7280;
-      --rule: #E5E7EB;
-      --rule-strong: #D1D5DB;
+      --surface-2: #EEF2F6;
+      --ink: #0F172A;
+      --navy: #0F2942;
+      --body: #334155;
+      --muted: #64748B;
+      --rule: rgba(15, 23, 42, 0.09);
+      --rule-strong: rgba(15, 23, 42, 0.16);
       --accent: #1D4ED8;
       --accent-hover: #1E40AF;
       --accent-soft: #EFF6FF;
-      --code-bg: #111827;
-      --code-header: #1F2937;
-      --code-ink: #F3F4F6;
-      --code-muted: #9CA3AF;
-      --maxw: 980px;
+      --ok: #15803D;
+      --ok-soft: #ECFDF5;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --header-bg: rgba(246, 247, 249, 0.9);
+      --grid-line: rgba(15, 41, 66, 0.045);
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(15, 23, 42, 0.08);
+      --card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 20px 38px -18px rgba(15, 23, 42, 0.13);
+      --code-bg: #0E141F;
+      --code-header: #161F2E;
+      --code-border: #263246;
+      --code-ink: #E2E8F0;
+      --code-muted: #94A3B8;
+      --diag-bg: #F8FAFC;
+      --diag-node: #FFFFFF;
+      --diag-stroke: #CBD5E1;
+      --maxw: 1120px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0C1017;
+      --surface: #131922;
+      --surface-2: #1A2230;
+      --ink: #F1F5F9;
+      --navy: #F1F5F9;
+      --body: #CBD5E1;
+      --muted: #94A3B8;
+      --rule: rgba(148, 163, 184, 0.14);
+      --rule-strong: rgba(148, 163, 184, 0.24);
+      --accent: #60A5FA;
+      --accent-hover: #93C5FD;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --ok: #4ADE80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --header-bg: rgba(12, 16, 23, 0.88);
+      --grid-line: rgba(148, 163, 184, 0.055);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 30px -16px rgba(0, 0, 0, 0.55);
+      --card-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.35), 0 22px 42px -18px rgba(0, 0, 0, 0.65);
+      --code-bg: #090D14;
+      --code-header: #111824;
+      --code-border: rgba(148, 163, 184, 0.18);
+      --diag-bg: #0F1520;
+      --diag-node: #182130;
+      --diag-stroke: rgba(148, 163, 184, 0.25);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -55,13 +99,14 @@
       margin: 0;
       width: 100%;
       max-width: 100vw;
-      background-color: var(--paper);
+      background-color: var(--bg);
       color: var(--body);
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
+      transition: background-color 180ms ease, color 180ms ease;
     }
 
     .skip-link {
@@ -69,11 +114,11 @@
       left: -9999px;
       top: 12px;
       background: var(--ink);
-      color: #FFFFFF;
+      color: var(--bg);
       padding: 10px 16px;
       border-radius: 6px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       z-index: 100;
       text-decoration: none;
     }
@@ -101,9 +146,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 250, 249, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--rule);
     }
     .nav-row {
@@ -111,20 +156,46 @@
       align-items: center;
       justify-content: space-between;
       min-height: 64px;
-      gap: 20px;
+      gap: 18px;
     }
-    .site-name {
-      font-weight: 600;
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
       font-size: 15px;
       color: var(--ink);
       text-decoration: none;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #0F2942;
+      color: #F6F7F9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--rule-strong);
+    }
+    html[data-theme="dark"] .brand-mark {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -144,66 +215,131 @@
     }
     .nav-links a.nav-cv:hover { color: var(--accent-hover); }
 
-    /* Hero */
-    .hero {
-      padding: clamp(56px, 9vw, 104px) 0 clamp(48px, 7vw, 76px);
-      border-bottom: 1px solid var(--rule);
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
     }
-    @media (min-width: 900px) {
-      .hero {
-        min-height: calc(100vh - 65px);
-        display: flex;
-        align-items: center;
-      }
+    .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-sun { display: none; }
+    html[data-theme="dark"] .icon-sun { display: block; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    /* Hero with subtle drafting grid restricted strictly to hero backdrop */
+    .hero-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 95%);
+    }
+    .hero {
+      position: relative;
+      padding: clamp(48px, 7.5vw, 84px) 0 clamp(48px, 6.5vw, 76px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
+      gap: 44px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-left { min-width: 0; }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px 12px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 11.8px;
+      color: var(--ink);
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      flex-shrink: 0;
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(2.25rem, 5.2vw, 3.6rem);
-      font-weight: 700;
-      line-height: 1.08;
+      font-size: clamp(2.15rem, 4.1vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.09;
       letter-spacing: -0.032em;
-      color: var(--ink);
-      max-width: 18ch;
+      color: var(--navy);
+      max-width: 17ch;
       text-wrap: balance;
     }
     .hero-lede {
-      margin: 24px 0 0;
-      font-size: clamp(1.06rem, 1.8vw, 1.2rem);
+      margin: 20px 0 0;
+      font-size: clamp(1rem, 1.45vw, 1.09rem);
       line-height: 1.62;
       color: var(--body);
-      max-width: 62ch;
+      max-width: 56ch;
     }
-    .hero-meta {
-      margin: 24px 0 0;
+    .hero-facts {
+      margin: 20px 0 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 24px;
+      gap: 8px 20px;
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .hero-meta strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
+    .hero-facts strong { color: var(--ink); font-weight: 500; }
+
     .hero-actions {
-      margin-top: 32px;
+      margin-top: 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 14px;
+      gap: 10px 12px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 18px;
+      padding: 10px 17px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       line-height: 1.2;
-      border-radius: 6px;
+      border-radius: 7px;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
@@ -211,13 +347,21 @@
     }
     .btn:active { transform: translateY(1px); }
     .btn-primary {
-      background: var(--ink);
+      background: #0F2942;
       color: #FFFFFF;
-      border-color: var(--ink);
+      border-color: #0F2942;
     }
     .btn-primary:hover {
-      background: #1F2937;
-      border-color: #1F2937;
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: #2563EB;
+      border-color: #2563EB;
+    }
+    html[data-theme="dark"] .btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
     }
     .btn-secondary {
       background: var(--surface);
@@ -225,12 +369,12 @@
       border-color: var(--rule-strong);
     }
     .btn-secondary:hover {
-      border-color: var(--ink);
-      background: #FFFFFF;
+      border-color: var(--accent);
+      background: var(--surface);
     }
     .text-link {
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 4px;
@@ -238,20 +382,185 @@
       padding: 6px 4px;
       transition: color 150ms ease, text-decoration-color 150ms ease;
     }
+    html[data-theme="dark"] .text-link {
+      text-decoration-color: rgba(96, 165, 250, 0.4);
+    }
     .text-link:hover {
       color: var(--accent-hover);
       text-decoration-color: var(--accent-hover);
     }
     .copy-feedback {
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-      font-size: 12.5px;
-      color: var(--accent);
+      font-size: 12px;
+      color: var(--ok);
       min-height: 18px;
+      margin-top: 8px;
+    }
+
+    /* Interactive Concurrency Simulator Window (TasteSkill real product artifact) */
+    .sim-window {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      color: var(--code-ink);
+      min-width: 0;
+    }
+    .sim-top {
+      background: var(--code-header);
+      border-bottom: 1px solid var(--code-border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sim-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    .sim-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .sim-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .sim-modes {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--code-border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .sim-mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--code-muted);
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .sim-mode-btn[aria-pressed="true"] {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+    .sim-body {
+      padding: 16px 16px 14px;
+    }
+    .sim-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--code-border);
+      border-radius: 7px;
+    }
+    .sim-controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sim-run-btn {
+      background: #2563EB;
+      color: #FFFFFF;
+      border: 1px solid #3B82F6;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .sim-run-btn:hover { background: #1D4ED8; }
+    .sim-run-btn:active { transform: translateY(1px); }
+    .sim-run-btn:disabled { opacity: 0.65; cursor: wait; }
+    .sim-state-badge {
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      color: #93C5FD;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-log {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--code-border);
+      border-radius: 6px;
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 11.3px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      min-height: 98px;
+      font-variant-numeric: tabular-nums;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .log-ok { color: #86EFAC; }
+    .log-warn { color: #FDE68A; }
+    .log-dim { color: #94A3B8; }
+
+    /* Core Stack Ribbon */
+    .stack-ribbon {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 0;
+    }
+    .stack-inner {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+    .stack-lead {
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .stack-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--bg);
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .stack-chip svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
     /* Sections */
     section.block {
-      padding: clamp(48px, 6.5vw, 76px) 0;
+      padding: clamp(52px, 6.5vw, 76px) 0;
       border-bottom: 1px solid var(--rule);
       scroll-margin-top: 76px;
     }
@@ -262,107 +571,149 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
     .section-head h2 {
       margin: 0;
-      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-      font-weight: 600;
+      font-size: clamp(1.35rem, 2.3vw, 1.72rem);
+      font-weight: 700;
       letter-spacing: -0.025em;
-      color: var(--ink);
+      color: var(--navy);
       text-wrap: balance;
     }
     .section-note {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
       max-width: 56ch;
       margin: 0;
     }
 
-    /* Editorial Work Index (No SaaS card grids) */
-    .work-list {
+    /* Elevated Architectural Case Study Panels */
+    .case-list {
       display: flex;
       flex-direction: column;
+      gap: 22px;
     }
-    .work-item {
+    .case-panel {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 26px 28px;
       display: grid;
-      grid-template-columns: minmax(210px, 28%) 1fr;
-      gap: 18px 40px;
-      padding: 28px 0;
-      border-top: 1px solid var(--rule);
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+      gap: 24px 32px;
+      align-items: center;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
     }
-    .work-item:first-child { padding-top: 4px; border-top: none; }
-    .work-meta h3 {
+    .case-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent);
+    }
+    .case-info { min-width: 0; }
+    .case-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+    .case-top h3 {
       margin: 0;
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.015em;
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
     }
-    .work-period {
-      margin-top: 4px;
+    .case-period {
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
+      background: var(--surface-2);
+      padding: 3px 9px;
+      border-radius: 5px;
       font-variant-numeric: tabular-nums;
     }
-    .work-stack {
-      margin-top: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--muted);
+    .case-desc {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--body);
+      max-width: 60ch;
     }
-    .work-links {
-      margin-top: 12px;
+    .case-bullets {
+      margin: 0 0 14px;
+      padding-left: 18px;
+    }
+    .case-bullets li {
+      font-size: 14.2px;
+      margin-bottom: 5px;
+      color: var(--body);
+    }
+    .case-bullets li:last-child { margin-bottom: 0; }
+    .case-footer {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .case-stack {
+      font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .case-links {
+      display: flex;
       gap: 14px;
+      flex-wrap: wrap;
     }
-    .work-body p {
-      margin: 0 0 12px;
-      max-width: 64ch;
+    .case-visual {
+      background: var(--diag-bg);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      padding: 14px;
+      min-width: 0;
     }
-    .work-body p:last-child { margin-bottom: 0; }
-    .work-facts {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      max-width: 64ch;
+    .case-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .work-facts li {
-      margin-bottom: 6px;
-      font-size: 15px;
-    }
-    .work-facts li:last-child { margin-bottom: 0; }
     .inline-code {
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
       font-size: 0.87em;
-      background: #F3F4F6;
+      background: var(--surface-2);
       color: var(--ink);
       padding: 1px 5px;
       border-radius: 4px;
     }
 
-    /* Interactive Code Patterns Inspector (TasteSkill real-artifact moment) */
+    /* Interactive Code Patterns Inspector */
     .code-shell {
-      border: 1px solid var(--rule-strong);
-      border-radius: 8px;
+      border: 1px solid var(--code-border);
+      border-radius: 10px;
       overflow: hidden;
       background: var(--code-bg);
+      box-shadow: var(--card-shadow);
       max-width: 100%;
     }
     .code-tabs {
       display: flex;
       flex-wrap: wrap;
       background: var(--code-header);
-      border-bottom: 1px solid #374151;
-      padding: 0 8px;
-      gap: 2px;
+      border-bottom: 1px solid var(--code-border);
+      padding: 0 10px;
+      gap: 4px;
     }
     .code-tab {
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
-      color: #D1D5DB;
+      color: #CBD5E1;
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
       font-size: 12.5px;
       padding: 12px 14px;
@@ -383,7 +734,7 @@
     .code-context {
       margin: 0 0 14px;
       font-size: 13.5px;
-      color: #D1D5DB;
+      color: #CBD5E1;
       max-width: 68ch;
       line-height: 1.55;
     }
@@ -401,84 +752,83 @@
     .tok-kw { color: #93C5FD; }
     .tok-fn { color: #FDE68A; }
     .tok-str { color: #86EFAC; }
-    .tok-cm { color: #9CA3AF; }
+    .tok-cm { color: #94A3B8; }
     .tok-ty { color: #C4B5FD; }
 
-    /* Experience Table */
+    /* Experience History */
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 8px 24px;
+    }
     .history-list {
       width: 100%;
       border-collapse: collapse;
       font-variant-numeric: tabular-nums;
     }
-    .history-list tr {
-      border-top: 1px solid var(--rule);
-    }
+    .history-list tr { border-top: 1px solid var(--rule); }
     .history-list tr:first-child { border-top: none; }
     .history-list td {
-      padding: 16px 12px 16px 0;
+      padding: 18px 12px 18px 0;
       vertical-align: top;
-      font-size: 15px;
+      font-size: 14.8px;
     }
     .history-list td.col-date {
       width: 175px;
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       white-space: nowrap;
-      padding-top: 18px;
+      padding-top: 20px;
     }
-    .history-list td.col-role {
-      width: 270px;
-    }
-    .history-role {
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .history-co {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .history-list td.col-summary {
-      color: var(--body);
-      padding-right: 0;
-    }
+    .history-list td.col-role { width: 270px; }
+    .history-role { font-weight: 700; color: var(--ink); }
+    .history-co { font-size: 13.5px; color: var(--accent); font-weight: 500; margin-top: 2px; }
+    .history-list td.col-summary { color: var(--body); padding-right: 0; }
 
-    /* Practical Relocation & Contact Spec Grid */
+    /* Relocation & Contact Grid */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 48px;
+      gap: 24px;
+    }
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 20px 24px;
+      min-width: 0;
     }
     .spec-table {
       width: 100%;
       border-collapse: collapse;
     }
-    .spec-table tr {
-      border-top: 1px solid var(--rule);
-    }
+    .spec-table tr { border-top: 1px solid var(--rule); }
     .spec-table tr:first-child { border-top: none; }
     .spec-table th, .spec-table td {
-      padding: 12px 0;
+      padding: 11px 0;
       text-align: left;
       vertical-align: top;
-      font-size: 14.5px;
+      font-size: 14.3px;
     }
     .spec-table th {
-      width: 148px;
-      font-weight: 500;
+      width: 130px;
+      font-weight: 600;
       color: var(--muted);
-      padding-right: 16px;
+      padding-right: 14px;
     }
     .spec-table td {
       color: var(--ink);
       overflow-wrap: anywhere;
     }
     .spec-note {
-      margin: 0 0 18px;
-      font-size: 15px;
+      margin: 0 0 14px;
+      font-size: 14.3px;
       color: var(--body);
-      max-width: 48ch;
+      line-height: 1.58;
     }
 
     /* Footer */
@@ -507,12 +857,15 @@
     }
     .footer-links a:hover { color: var(--ink); }
 
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .case-panel { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+    }
     @media (max-width: 780px) {
-      .wrap { padding: 0 20px; }
-      .nav-links { gap: 16px; }
+      .wrap { padding: 0 18px; }
+      .nav-links { gap: 14px; }
       .nav-links .hide-sm { display: none; }
-      .work-item { grid-template-columns: 1fr; gap: 14px; }
-      .work-item > *, .spec-grid > * { min-width: 0; }
+      .history-card { padding: 4px 18px; }
       .history-list, .history-list tbody, .history-list tr, .history-list td {
         display: block;
         width: 100%;
@@ -521,15 +874,16 @@
       .history-list td { padding: 3px 0; }
       .history-list td.col-date { width: auto; padding-top: 0; }
       .history-list td.col-role { width: auto; }
-      .spec-grid { grid-template-columns: 1fr; gap: 28px; }
-      .spec-table th { width: 110px; }
+      .spec-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .spec-table th { width: 105px; }
       .code-panel { padding: 16px; }
-      .code-panel pre { font-size: 12px; }
+      .code-panel pre { font-size: 11.8px; }
     }
     @media (max-width: 520px) {
       .nav-links .hide-xs { display: none; }
       .hero-actions .btn { width: 100%; }
-      .hero-meta { flex-direction: column; gap: 6px; }
+      .hero-facts { flex-direction: column; gap: 6px; }
+      .hero-status { font-size: 11px; border-radius: 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -543,105 +897,259 @@
 
   <header class="site-header">
     <div class="wrap nav-row">
-      <a class="site-name" href="#top" translate="no">Navid Mirtorabi</a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#code" class="hide-sm">Code</a></li>
-          <li><a href="#history" class="hide-xs">History</a></li>
-          <li><a href="#relocation" class="hide-xs">Relocation</a></li>
-          <li><a class="nav-cv" href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
-        </ul>
-      </nav>
+      <a class="site-brand" href="#top" translate="no">
+        <span class="brand-mark" aria-hidden="true">NM</span>
+        <span>Navid Mirtorabi</span>
+      </a>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#code" class="hide-sm">Code</a></li>
+            <li><a href="#history" class="hide-xs">History</a></li>
+            <li><a href="#relocation" class="hide-xs">Relocation</a></li>
+            <li><a class="nav-cv" href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="hero">
-      <div class="wrap">
-        <h1>Backend software engineer working in PHP and Laravel.</h1>
-        <p class="hero-lede">
-          For the past five years I have built B2B marketplaces, accounting ledgers, and booking systems in PHP, Laravel, and MySQL, alongside React and Vue interfaces when teams need full-stack delivery. My recent contracts wrapped up in December 2026, so I have 0 days notice and am looking to join an engineering team in the Netherlands, Germany, or Sweden.
-        </p>
-        <div class="hero-meta">
-          <span><strong>Location:</strong> Isfahan, Iran (UTC+3:30)</span>
-          <span><strong>Notice:</strong> Immediate (0 days)</span>
-          <span><strong>Visa:</strong> NL IND HSM (&lt;30) / DE Blue Card IT &sect;18g(2)</span>
+    <div class="hero-wrap" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>0 days notice &middot; Open to EU relocation (NL / DE / SE)</span>
+            </div>
+            <h1>Backend engineer building PHP and Laravel systems that stay up under load.</h1>
+            <p class="hero-lede">
+              For five years I have built multi-vendor B2B marketplaces, financial ledgers, and fleet booking engines in PHP, Laravel, and MySQL, alongside React and Vue portals when teams need full-stack delivery.
+            </p>
+            <div class="hero-facts">
+              <span><strong>Base:</strong> Isfahan, Iran (UTC+3:30)</span>
+              <span><strong>Visa:</strong> NL IND HSM (&lt;30) / DE Blue Card IT &sect;18g(2)</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">Download Backend CV</a>
+              <a class="btn btn-secondary" href="Navid_Mirtorabi_FullStack_CV.pdf" target="_blank" rel="noopener">Download Full-Stack CV</a>
+              <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy email</button>
+              <a class="text-link" href="https://github.com/namirma" target="_blank" rel="noopener" translate="no">GitHub</a>
+              <a class="text-link" href="https://www.linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener" translate="no">LinkedIn</a>
+            </div>
+            <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="sim-window" aria-label="Interactive concurrency lock simulator">
+            <div class="sim-top">
+              <div class="sim-title-group">
+                <span class="sim-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span id="sim-endpoint" translate="no">POST /api/v1/wallet/debit</span>
+              </div>
+              <div class="sim-modes" role="group" aria-label="Transaction scenario">
+                <button type="button" class="sim-mode-btn" data-mode="wallet" aria-pressed="true" translate="no">Wallet Debit</button>
+                <button type="button" class="sim-mode-btn" data-mode="rfq" aria-pressed="false" translate="no">RFQ Award</button>
+              </div>
+            </div>
+            <div class="sim-body">
+              <svg class="sim-diagram" viewBox="0 0 460 176" role="img" aria-label="Database transaction row lock pipeline diagram">
+                <rect x="14" y="18" width="108" height="44" rx="6" fill="#162032" stroke="#334155" stroke-width="1.2" />
+                <text x="68" y="37" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">Request A</text>
+                <text id="svg-req-a" x="68" y="52" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="9.5">t = 0ms</text>
+
+                <rect x="14" y="114" width="108" height="44" rx="6" fill="#162032" stroke="#334155" stroke-width="1.2" />
+                <text x="68" y="133" text-anchor="middle" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">Request B</text>
+                <text id="svg-req-b" x="68" y="148" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="9.5">t = 2ms (race)</text>
+
+                <path d="M122 40 L166 78" stroke="#475569" stroke-width="1.5" fill="none" />
+                <path d="M122 136 L166 98" stroke="#475569" stroke-width="1.5" fill="none" />
+
+                <rect id="svg-lock-box" x="166" y="58" width="136" height="60" rx="7" fill="#18253A" stroke="#3B82F6" stroke-width="1.4" />
+                <text x="234" y="81" text-anchor="middle" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500">DB::transaction</text>
+                <text id="svg-lock-sub" x="234" y="99" text-anchor="middle" fill="#E2E8F0" font-family="IBM Plex Mono, monospace" font-size="9.5">lockForUpdate()</text>
+
+                <path d="M302 78 L342 40" stroke="#475569" stroke-width="1.5" fill="none" />
+                <path d="M302 98 L342 136" stroke="#475569" stroke-width="1.5" fill="none" />
+
+                <rect id="svg-out-a" x="342" y="18" width="104" height="44" rx="6" fill="#132A22" stroke="#16A34A" stroke-width="1.2" />
+                <text x="394" y="37" text-anchor="middle" fill="#86EFAC" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500">201 Commit</text>
+                <text id="svg-out-a-sub" x="394" y="52" text-anchor="middle" fill="#BBF7D0" font-family="IBM Plex Mono, monospace" font-size="9.5">ledger #408</text>
+
+                <rect id="svg-out-b" x="342" y="114" width="104" height="44" rx="6" fill="#2A2112" stroke="#D97706" stroke-width="1.2" />
+                <text id="svg-out-b-sub1" x="394" y="133" text-anchor="middle" fill="#FDE68A" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500">200 Safe</text>
+                <text id="svg-out-b-sub2" x="394" y="148" text-anchor="middle" fill="#FCD34D" font-family="IBM Plex Mono, monospace" font-size="9.5">idempotent hit</text>
+              </svg>
+
+              <div class="sim-controls">
+                <button type="button" class="sim-run-btn" id="sim-run-btn">Run 2 concurrent requests</button>
+                <span class="sim-state-badge" id="sim-state" translate="no">InnoDB row lock active</span>
+              </div>
+
+              <pre class="sim-log" id="sim-log" aria-live="polite" translate="no"><span class="log-dim">[ready]</span> Click "Run 2 concurrent requests" to trace how pessimistic row locks block double-spend races in MySQL 8 / Laravel.</pre>
+            </div>
+          </div>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="Navid_Mirtorabi_CV.pdf" target="_blank" rel="noopener">Download Backend CV</a>
-          <a class="btn btn-secondary" href="Navid_Mirtorabi_FullStack_CV.pdf" target="_blank" rel="noopener">Download Full-Stack CV</a>
-          <button type="button" class="btn btn-secondary" id="copy-email-btn">Copy email</button>
-          <a class="text-link" href="https://github.com/namirma" target="_blank" rel="noopener" translate="no">GitHub</a>
-          <a class="text-link" href="https://www.linkedin.com/in/navid-mirtorabi" target="_blank" rel="noopener" translate="no">LinkedIn</a>
-        </div>
-        <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></div>
       </div>
-    </section>
+    </div>
+
+    <div class="stack-ribbon" aria-label="Core engineering stack">
+      <div class="wrap stack-inner">
+        <span class="stack-lead" translate="no">Daily tools:</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>PHP 8.4</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/></svg>Laravel 8-13</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>MySQL 8 / PostgreSQL</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Redis &amp; Queues</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>PHPUnit 12 &amp; Pest</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></svg>React 18 / TypeScript / Vue 3</span>
+        <span class="stack-chip" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>OpenAPI 3 &amp; CI</span>
+      </div>
+    </div>
 
     <section id="work" class="block">
       <div class="wrap">
         <div class="section-head">
           <h2>Selected production work</h2>
-          <p class="section-note">Three commercial systems I owned or modernized, with the concrete constraints behind each one.</p>
+          <p class="section-note">Three commercial systems I owned or modernized, with the underlying data flow for each.</p>
         </div>
 
-        <div class="work-list">
-          <article class="work-item">
-            <div class="work-meta">
-              <h3>Elite Zone B2B Marketplace</h3>
-              <div class="work-period">Saze Software Group &middot; 2021 - 2026</div>
-              <div class="work-stack" translate="no">PHP 8.4, Laravel 10-13, MySQL 8, Redis, React 18, TypeScript, Vue 3, Larastan, GitHub Actions</div>
-              <div class="work-links">
-                <a class="text-link" href="https://github.com/namirma/ElitezoneBackend" target="_blank" rel="noopener">Backend repo</a>
-                <a class="text-link" href="https://github.com/namirma/elitezone-frontend" target="_blank" rel="noopener">Frontend repo</a>
+        <div class="case-list">
+          <article class="case-panel">
+            <div class="case-info">
+              <div class="case-top">
+                <h3>Elite Zone B2B Marketplace</h3>
+                <span class="case-period">Saze Software Group &middot; Jul 2021 - Sep 2026</span>
+              </div>
+              <p class="case-desc">
+                Multi-vendor commerce platform handling split supplier orders, buyer credit lines, commission rules, VAT invoicing, and partial returns across three connected web applications.
+              </p>
+              <ul class="case-bullets">
+                <li>Owned the production backend across 110+ database models and 580+ REST endpoints powering the React 18 / TypeScript storefront, Vue admin suite, and supplier portal.</li>
+                <li>Built the double-entry debt ledger, customer and supplier wallets, payment gateway integrations, and order state machine.</li>
+                <li>Upgraded Laravel 10 to 13 and maintained 900+ automated tests with Larastan static analysis in GitHub Actions.</li>
+              </ul>
+              <div class="case-footer">
+                <span class="case-stack" translate="no">PHP 8.4 &middot; Laravel 13 &middot; MySQL 8 &middot; React 18 &middot; Vue 3</span>
+                <div class="case-links">
+                  <a class="text-link" href="https://github.com/namirma/ElitezoneBackend" target="_blank" rel="noopener">Backend repo</a>
+                  <a class="text-link" href="https://github.com/namirma/elitezone-frontend" target="_blank" rel="noopener">Frontend repo</a>
+                </div>
               </div>
             </div>
-            <div class="work-body">
-              <p>
-                A multi-vendor B2B commerce platform where buyers place split orders across multiple suppliers and settlements involve credit limits, commissions, VAT invoices, and partial returns.
-              </p>
-              <ul class="work-facts">
-                <li>Owned the core Laravel backend across 110+ database models and 580+ REST endpoints serving the React 18 / TypeScript storefront, Vue admin suite, and supplier portal.</li>
-                <li>Built the double-entry debt ledger, customer and supplier wallets, online payment gateway integrations, and e-invoicing workflows.</li>
-                <li>Upgraded the live codebase from Laravel 10 to 13 and kept regressions in check with 900+ automated tests and Larastan static analysis in GitHub Actions.</li>
-              </ul>
+            <div class="case-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 220" role="presentation">
+                <rect x="10" y="14" width="108" height="36" rx="5" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="64" y="36" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">React Storefront</text>
+                <rect x="136" y="14" width="108" height="36" rx="5" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="190" y="36" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">Vue Admin</text>
+                <rect x="262" y="14" width="108" height="36" rx="5" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="316" y="36" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">Supplier Portal</text>
+
+                <path d="M64 50 V74 M190 50 V74 M316 50 V74 M64 74 H316 M190 74 V92" stroke="var(--muted)" stroke-width="1.3" fill="none" />
+
+                <rect x="44" y="92" width="292" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+                <text x="190" y="112" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">580+ REST APIs (Laravel 13)</text>
+                <text x="190" y="127" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9.5">Double-Entry Ledger + VAT + RBAC</text>
+
+                <path d="M126 136 V164 M254 136 V164" stroke="var(--muted)" stroke-width="1.3" fill="none" />
+
+                <rect x="52" y="164" width="144" height="38" rx="5" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="124" y="187" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">MySQL (110+ Models)</text>
+                <rect x="208" y="164" width="128" height="38" rx="5" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="272" y="187" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">Redis &amp; 900+ Tests</text>
+              </svg>
             </div>
           </article>
 
-          <article class="work-item">
-            <div class="work-meta">
-              <h3>Befarman Fleet &amp; Booking Upgrade</h3>
-              <div class="work-period">Befarman (Lexoya) &middot; Sep - Nov 2026</div>
-              <div class="work-stack" translate="no">PHP 7.4 to 8.4, Laravel 8 to 12, MySQL, PHPUnit, OWASP Hardening</div>
-            </div>
-            <div class="work-body">
-              <p>
-                A fixed-scope remote contract on a live car-rental platform that was stuck on PHP 7.4 and Laravel 8 with minimal test coverage and recurring wallet balance bugs under concurrent booking requests.
+          <article class="case-panel">
+            <div class="case-info">
+              <div class="case-top">
+                <h3>Befarman Fleet &amp; Booking Upgrade</h3>
+                <span class="case-period">Befarman (Lexoya) &middot; Sep - Nov 2026</span>
+              </div>
+              <p class="case-desc">
+                Fixed-scope remote contract stabilizing a live car-rental platform stuck on PHP 7.4 and Laravel 8 with minimal test coverage and wallet concurrency bugs.
               </p>
-              <ul class="work-facts">
-                <li>Patched IDOR endpoints, authorization gaps, PII exposure, OTP brute-force issues, and a wallet double-spend race condition using database transactions and <span class="inline-code" translate="no">lockForUpdate</span>.</li>
-                <li>Completed a four-version upgrade (Laravel 8 / PHP 7.4 to Laravel 12 / PHP 8.4) with zero downtime across 40+ reviewed pull requests.</li>
-                <li>Expanded automated PHPUnit tests from 36 to 320+ and delivered the new multi-branch booking engine handling deposits and cancellation penalties.</li>
+              <ul class="case-bullets">
+                <li>Patched IDOR endpoints, authorization flaws, PII leaks, OTP brute-force gaps, and a wallet double-spend race condition using database transactions and <span class="inline-code" translate="no">lockForUpdate</span>.</li>
+                <li>Delivered a zero-downtime four-version upgrade (Laravel 8 / PHP 7.4 to Laravel 12 / PHP 8.4) across 40+ reviewed pull requests.</li>
+                <li>Grew PHPUnit tests from 36 to 320+ and implemented the multi-branch booking engine (deposits, penalties, branch assignment).</li>
               </ul>
+              <div class="case-footer">
+                <span class="case-stack" translate="no">PHP 7.4 -&gt; 8.4 &middot; Laravel 8 -&gt; 12 &middot; Security Audit &middot; 320+ PHPUnit Tests</span>
+              </div>
+            </div>
+            <div class="case-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 220" role="presentation">
+                <rect x="18" y="22" width="144" height="52" rx="6" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="90" y="45" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Legacy Live App</text>
+                <text x="90" y="62" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">PHP 7.4 / L8 / 36 tests</text>
+
+                <path d="M162 48 H212" stroke="var(--accent)" stroke-width="1.5" fill="none" />
+
+                <rect x="212" y="22" width="150" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+                <text x="287" y="45" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Security &amp; Locks</text>
+                <text x="287" y="62" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9.5">IDOR + Wallet Race Fixed</text>
+
+                <path d="M287 74 V118" stroke="var(--accent)" stroke-width="1.5" fill="none" />
+
+                <rect x="212" y="118" width="150" height="52" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" />
+                <text x="287" y="141" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Production L12</text>
+                <text x="287" y="158" text-anchor="middle" fill="var(--ok)" font-family="IBM Plex Mono, monospace" font-size="9.5">PHP 8.4 / 320+ PHPUnit</text>
+
+                <rect x="18" y="118" width="144" height="52" rx="6" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="90" y="141" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">Booking Engine</text>
+                <text x="90" y="158" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">Deposits &amp; Branches</text>
+
+                <path d="M212 144 H162" stroke="var(--muted)" stroke-width="1.3" fill="none" />
+              </svg>
             </div>
           </article>
 
-          <article class="work-item">
-            <div class="work-meta">
-              <h3>Amlak-Daran Construction Platform</h3>
-              <div class="work-period">Niko Shamim Sepahan &middot; Nov - Dec 2026</div>
-              <div class="work-stack" translate="no">PHP 8.4, Laravel 13, OpenAPI 3, JWT SSO, S3, GitLab CI, PHPUnit 12</div>
-            </div>
-            <div class="work-body">
-              <p>
-                A fixed-scope greenfield contract to lay down the initial backend architecture for a PropTech and construction procurement platform before handing it over to the internal team.
+          <article class="case-panel">
+            <div class="case-info">
+              <div class="case-top">
+                <h3>Amlak-Daran Construction Platform</h3>
+                <span class="case-period">Niko Shamim Sepahan &middot; Nov - Dec 2026</span>
+              </div>
+              <p class="case-desc">
+                Fixed-scope greenfield contract establishing the initial Laravel 13 modular backend and CI API contracts for a PropTech and construction procurement system before team handover.
               </p>
-              <ul class="work-facts">
-                <li>Structured the Laravel 13 codebase as a modular monolith (Actions, DTOs, Repositories, Specifications) with OpenAPI 3 specs validated in GitLab CI.</li>
-                <li>Built the 10-stage construction lifecycle state machine, a 3-level material catalog (185+ categories), atomic RFQ supplier awarding, and a 12-table specialist portal.</li>
-                <li>Implemented cross-service JWT SSO with idempotent profile sync, OTP login with SMS failover and rate limiting, N+1 query guards, and 265 PHPUnit tests (2,285 assertions).</li>
+              <ul class="case-bullets">
+                <li>Built a modular monolith (Actions, DTOs, Repositories, Specifications) with OpenAPI 3 documentation generated in GitLab CI.</li>
+                <li>Implemented a 10-stage construction lifecycle state machine, 185+ category material catalog, atomic RFQ supplier awards, and a 12-table specialist portal.</li>
+                <li>Added cross-service JWT SSO, OTP login with SMS failover and rate limiting, S3 media storage, N+1 guards, and 265 PHPUnit tests (2,285 assertions).</li>
               </ul>
+              <div class="case-footer">
+                <span class="case-stack" translate="no">PHP 8.4 &middot; Laravel 13 &middot; OpenAPI 3 &middot; JWT SSO &middot; GitLab CI &middot; 265 Tests</span>
+              </div>
+            </div>
+            <div class="case-visual" aria-hidden="true">
+              <svg viewBox="0 0 380 220" role="presentation">
+                <rect x="20" y="18" width="340" height="36" rx="5" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="190" y="40" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">JWT SSO + OTP SMS Failover + Rate Limit</text>
+
+                <path d="M190 54 V78" stroke="var(--muted)" stroke-width="1.3" fill="none" />
+
+                <rect x="20" y="78" width="160" height="58" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+                <text x="100" y="102" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">Actions &amp; DTOs</text>
+                <text x="100" y="119" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="9.5">10-Stage Lifecycle</text>
+
+                <rect x="200" y="78" width="160" height="58" rx="6" fill="var(--diag-node)" stroke="var(--diag-stroke)" />
+                <text x="280" y="102" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">Atomic RFQ Lock</text>
+                <text x="280" y="119" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">185+ Catalog Nodes</text>
+
+                <path d="M100 136 V162 M280 136 V162" stroke="var(--muted)" stroke-width="1.3" fill="none" />
+
+                <rect x="20" y="162" width="340" height="40" rx="5" fill="var(--ok-soft)" stroke="var(--ok)" />
+                <text x="190" y="186" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5">GitLab CI Gate: OpenAPI 3 + 265 PHPUnit Tests</text>
+              </svg>
             </div>
           </article>
         </div>
@@ -652,19 +1160,19 @@
       <div class="wrap">
         <div class="section-head">
           <h2>How I structure backend code</h2>
-          <p class="section-note">Three recurring patterns from my PHP 8.4 production work. Use arrow keys or click to switch tabs.</p>
+          <p class="section-note">Production patterns from my PHP 8.4 work. Use arrow keys or click to switch tabs.</p>
         </div>
 
         <div class="code-shell">
           <div class="code-tabs" role="tablist" aria-label="Backend code examples">
-            <button type="button" class="code-tab" role="tab" id="tab-lock" aria-selected="true" aria-controls="panel-lock" translate="no">WalletDebitAction.php</button>
-            <button type="button" class="code-tab" role="tab" id="tab-rfq" aria-selected="false" aria-controls="panel-rfq" tabindex="-1" translate="no">AwardRfqAction.php</button>
-            <button type="button" class="code-tab" role="tab" id="tab-upgrade" aria-selected="false" aria-controls="panel-upgrade" tabindex="-1" translate="no">UpgradePlaybook.md</button>
+            <button type="button" class="code-tab" role="tab" id="tab-lock" aria-selected="true" aria-controls="panel-lock" translate="no">DebitWalletAction.php</button>
+            <button type="button" class="code-tab" role="tab" id="tab-rfq" aria-selected="false" aria-controls="panel-rfq" tabindex="-1" translate="no">AwardRfqQuotationAction.php</button>
+            <button type="button" class="code-tab" role="tab" id="tab-upgrade" aria-selected="false" aria-controls="panel-upgrade" tabindex="-1" translate="no">UpgradeChecklist.md</button>
           </div>
 
           <div class="code-panel is-active" role="tabpanel" id="panel-lock" aria-labelledby="tab-lock">
             <p class="code-context">
-              Stopping wallet double-spend bugs under parallel checkout requests: lock the wallet row inside a single transaction, reject duplicates with an idempotency key, and write an immutable ledger row before updating the cached balance.
+              Preventing wallet double-spend races during parallel checkout requests: lock the wallet row inside a single database transaction, return early on an idempotency match, and record an immutable ledger entry before updating the balance.
             </p>
             <pre translate="no"><code><span class="tok-kw">final readonly class</span> <span class="tok-ty">DebitWalletAction</span>
 {
@@ -699,7 +1207,7 @@
 
           <div class="code-panel" role="tabpanel" id="panel-rfq" aria-labelledby="tab-rfq">
             <p class="code-context">
-              Atomic RFQ supplier awarding in a procurement workflow: lock the request record first so two reviewers cannot accept competing quotes at the same time, then transition state and reject remaining bids in one commit.
+              Atomic RFQ supplier awarding: lock the request record first so competing approvals cannot both win, then transition the RFQ status and close remaining quotes in one transaction.
             </p>
             <pre translate="no"><code><span class="tok-kw">final readonly class</span> <span class="tok-ty">AwardRfqQuotationAction</span>
 {
@@ -719,9 +1227,9 @@
                 -><span class="tok-fn">update</span>([<span class="tok-str">'status'</span> => QuotationStatus::NotSelected]);
 
             $rfq-><span class="tok-fn">update</span>([
-                <span class="tok-str">'status'</span>              => RfqStatus::Awarded,
+                <span class="tok-str">'status'</span>               => RfqStatus::Awarded,
                 <span class="tok-str">'awarded_quotation_id'</span> => $winner->id,
-                <span class="tok-str">'awarded_by'</span>          => $actorId,
+                <span class="tok-str">'awarded_by'</span>           => $actorId,
             ]);
 
             <span class="tok-kw">return</span> $rfq-><span class="tok-fn">fresh</span>([<span class="tok-str">'awardedQuotation'</span>]);
@@ -732,18 +1240,18 @@
 
           <div class="code-panel" role="tabpanel" id="panel-upgrade" aria-labelledby="tab-upgrade">
             <p class="code-context">
-              How I approach multi-major Laravel / PHP upgrades without stopping feature delivery (used on Laravel 8 to 12 and Laravel 10 to 13):
+              Multi-major Laravel upgrade sequence used on Laravel 8 to 12 and Laravel 10 to 13 without halting product work:
             </p>
             <pre translate="no"><code><span class="tok-cm"># Step-by-step zero-downtime upgrade sequence</span>
-1. Lock down critical money, auth, and booking paths with feature tests first
-   (e.g. expanded Befarman from 36 to 320+ PHPUnit tests before touching prod).
-2. Add static analysis (PHPStan / Larastan) at a baseline level to catch removed
-   method signatures and PHP 8.x strict type changes early.
-3. Upgrade one major version per branch (8 -> 9 -> 10 -> 11 -> 12), auditing
+1. Add feature tests around money, auth, and booking paths first
+   (grew Befarman from 36 to 320+ PHPUnit tests before touching production).
+2. Enable PHPStan / Larastan at a baseline to flag removed framework methods
+   and strict PHP 8.x type changes early.
+3. Step one major version per branch (8 -> 9 -> 10 -> 11 -> 12), auditing
    composer packages and replacing abandoned forks in isolated PRs.
-4. Keep database migrations strictly backward-compatible (expand, dual-write,
-   backfill, then contract) so rolling deploys never break in-flight requests.
-5. Run contract and queue smoke tests against staging before flipping traffic.</code></pre>
+4. Keep schema changes backward-compatible (expand, dual-write, backfill,
+   contract) so rolling deploys never break in-flight requests.
+5. Verify queue workers and API contract tests in staging prior to cutover.</code></pre>
           </div>
         </div>
       </div>
@@ -756,42 +1264,44 @@
           <p class="section-note">All contracts completed as of December 2026.</p>
         </div>
 
-        <table class="history-list">
-          <tbody>
-            <tr>
-              <td class="col-date">Nov 2026 - Dec 2026</td>
-              <td class="col-role">
-                <div class="history-role">Laravel Consultant (Contract)</div>
-                <div class="history-co">Niko Shamim Sepahan</div>
-              </td>
-              <td class="col-summary">Fixed-scope greenfield contract: Laravel 13 / PHP 8.4 modular monolith, OpenAPI 3 CI, RFQ bidding, JWT SSO, and 265 PHPUnit tests.</td>
-            </tr>
-            <tr>
-              <td class="col-date">Sep 2026 - Nov 2026</td>
-              <td class="col-role">
-                <div class="history-role">Backend Engineer (Contract, Remote)</div>
-                <div class="history-co">Befarman (Lexoya)</div>
-              </td>
-              <td class="col-summary">Fixed-scope modernization contract: security audit, wallet concurrency fix, zero-downtime Laravel 8 to 12 upgrade, 36 to 320+ tests, and booking engine.</td>
-            </tr>
-            <tr>
-              <td class="col-date">Jul 2021 - Sep 2026</td>
-              <td class="col-role">
-                <div class="history-role">Senior Backend &amp; Full-Stack Engineer</div>
-                <div class="history-co">Saze Software Group</div>
-              </td>
-              <td class="col-summary">Five years owning Elite Zone (110+ models, 580+ APIs, double-entry ledger, VAT settlements, React 18 / Vue 3 portals, Laravel 10 to 13, 900+ CI tests).</td>
-            </tr>
-            <tr>
-              <td class="col-date">Feb 2021 - Jul 2021</td>
-              <td class="col-role">
-                <div class="history-role">Software Developer (Contract, Remote)</div>
-                <div class="history-co">SpidTech Inc. (Vancouver, Canada)</div>
-              </td>
-              <td class="col-summary">Python and AutoLISP CAD automation scripts and tooling maintenance in an English-speaking remote team.</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="history-card">
+          <table class="history-list">
+            <tbody>
+              <tr>
+                <td class="col-date">Nov 2026 - Dec 2026</td>
+                <td class="col-role">
+                  <div class="history-role">Laravel Consultant (Fixed-Scope)</div>
+                  <div class="history-co">Niko Shamim Sepahan</div>
+                </td>
+                <td class="col-summary">Greenfield Laravel 13 / PHP 8.4 modular monolith, OpenAPI 3 CI, 10-stage workflow, atomic RFQ bidding, JWT SSO, and 265 PHPUnit tests.</td>
+              </tr>
+              <tr>
+                <td class="col-date">Sep 2026 - Nov 2026</td>
+                <td class="col-role">
+                  <div class="history-role">Backend Engineer (Contract, Remote)</div>
+                  <div class="history-co">Befarman (Lexoya)</div>
+                </td>
+                <td class="col-summary">Security audit, wallet double-spend lock fix, zero-downtime Laravel 8 to 12 upgrade across 40+ PRs, 36 to 320+ tests, and booking engine.</td>
+              </tr>
+              <tr>
+                <td class="col-date">Jul 2021 - Sep 2026</td>
+                <td class="col-role">
+                  <div class="history-role">Senior Backend &amp; Full-Stack Engineer</div>
+                  <div class="history-co">Saze Software Group</div>
+                </td>
+                <td class="col-summary">Five years owning Elite Zone (110+ models, 580+ APIs, double-entry ledger, VAT settlements, React 18 / Vue 3 portals, Laravel 10 to 13, 900+ CI tests).</td>
+              </tr>
+              <tr>
+                <td class="col-date">Feb 2021 - Jul 2021</td>
+                <td class="col-role">
+                  <div class="history-role">Software Developer (Contract, Remote)</div>
+                  <div class="history-co">SpidTech Inc. (Vancouver, Canada)</div>
+                </td>
+                <td class="col-summary">Python and AutoLISP CAD automation scripts and engineering tooling maintenance in an English-speaking team.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -799,16 +1309,16 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Relocation and practical details</h2>
-          <p class="section-note">Everything a European hiring manager or recruiter usually checks before a first call.</p>
+          <p class="section-note">Visa eligibility, availability, and direct contact information.</p>
         </div>
 
-        <div class="spec-grid">
-          <div>
+      <div class="spec-grid">
+          <div class="spec-card">
             <table class="spec-table">
               <tbody>
                 <tr>
                   <th scope="row">Availability</th>
-                  <td>Immediate (0 days notice, all contracts finished)</td>
+                  <td>Immediate (0 days notice, all contracts finished Dec 2026)</td>
                 </tr>
                 <tr>
                   <th scope="row">Netherlands</th>
@@ -819,16 +1329,16 @@
                   <td>Eligible for EU Blue Card IT (&sect;18g Abs. 2) via 5+ years documented IT experience</td>
                 </tr>
                 <tr>
-                  <th scope="row">Degree</th>
-                  <td>B.Sc. in Petroleum Engineering (Isfahan University of Technology, 2019 - 2023) + edX Data Science (2022)</td>
+                  <th scope="row">Education</th>
+                  <td>B.Sc. in Petroleum Engineering, Isfahan University of Technology (2019 - 2023) &middot; edX Data Science (2022)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div>
+          <div class="spec-card">
             <p class="spec-note">
-              My day-to-day backend framework is Laravel on PHP 8.4. For Symfony teams, I do not claim years of Symfony-specific bundles, though my code already relies on plain OOP, dependency injection, DTOs, and relational SQL, so ramping up on Symfony is straightforward.
+              My daily backend framework is Laravel on PHP 8.4. For Symfony teams, I do not claim years of Symfony bundle experience, though my code already relies on standard OOP, dependency injection, DTOs, and relational SQL, so picking up Symfony happens quickly.
             </p>
             <table class="spec-table">
               <tbody>
@@ -874,11 +1384,30 @@
 
   <script>
     (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var metaTheme = document.getElementById('meta-theme-color');
+
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        if (themeBtn) themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+        if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0C1017' : '#F6F7F9');
+        try { localStorage.setItem('nm_theme', t); } catch (e) {}
+      }
+      try {
+        var saved = localStorage.getItem('nm_theme');
+        if (saved === 'dark' || saved === 'light') applyTheme(saved);
+      } catch (e) {}
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
+
       var copyBtn = document.getElementById('copy-email-btn');
       var feedback = document.getElementById('copy-feedback');
       var email = 'navidmirtorabi1@gmail.com';
       var resetTimer = null;
-
       if (copyBtn && feedback) {
         copyBtn.addEventListener('click', function () {
           function confirmCopied() {
@@ -888,7 +1417,7 @@
             resetTimer = setTimeout(function () {
               copyBtn.textContent = 'Copy email';
               feedback.textContent = '';
-            }, 2500);
+            }, 2400);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(confirmCopied, function () {
@@ -900,9 +1429,9 @@
         });
       }
 
+      // Interactive Code Tabs
       var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
-
       function activateTab(tab, moveFocus) {
         tabs.forEach(function (t) {
           var active = t === tab;
@@ -912,31 +1441,112 @@
         panels.forEach(function (p) {
           p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls'));
         });
-        if (moveFocus) {
-          tab.focus();
-        }
+        if (moveFocus) tab.focus();
       }
-
       tabs.forEach(function (tab, index) {
-        tab.addEventListener('click', function () {
-          activateTab(tab, false);
-        });
+        tab.addEventListener('click', function () { activateTab(tab, false); });
         tab.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            activateTab(tabs[(index + 1) % tabs.length], true);
-          } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
-          } else if (e.key === 'Home') {
-            e.preventDefault();
-            activateTab(tabs[0], true);
-          } else if (e.key === 'End') {
-            e.preventDefault();
-            activateTab(tabs[tabs.length - 1], true);
-          }
+          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(index + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true); }
+          else if (e.key === 'Home') { e.preventDefault(); activateTab(tabs[0], true); }
+          else if (e.key === 'End') { e.preventDefault(); activateTab(tabs[tabs.length - 1], true); }
         });
       });
+
+      // Interactive Concurrency Lock Simulator
+      var simMode = 'wallet';
+      var simTimers = [];
+      var modeBtns = Array.prototype.slice.call(document.querySelectorAll('.sim-mode-btn'));
+      var simEndpoint = document.getElementById('sim-endpoint');
+      var simLog = document.getElementById('sim-log');
+      var simState = document.getElementById('sim-state');
+      var simRunBtn = document.getElementById('sim-run-btn');
+      var svgOutASub = document.getElementById('svg-out-a-sub');
+      var svgOutBSub1 = document.getElementById('svg-out-b-sub1');
+      var svgOutBSub2 = document.getElementById('svg-out-b-sub2');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var scenarios = {
+        wallet: {
+          endpoint: 'POST /api/v1/wallet/debit',
+          svgA: 'ledger #408',
+          svgB1: '200 Safe',
+          svgB2: 'idempotent hit',
+          idle: '<span class="log-dim">[ready]</span> Click "Run 2 concurrent requests" to trace how pessimistic row locks block double-spend races in MySQL 8 / Laravel.',
+          steps: [
+            { t: 0, state: '2 requests hit wallet #19', line: '<span class="log-dim">[00ms]</span> Req A + Req B arrive (balance: 100.00 EUR, key: tx-91c)' },
+            { t: 420, state: 'Req A holds InnoDB lock', line: '<span class="log-ok">[03ms]</span> Req A: SELECT * FROM wallets WHERE id=19 FOR UPDATE' },
+            { t: 840, state: 'Req B waiting on row lock', line: '<span class="log-warn">[04ms]</span> Req B: blocked waiting on wallet #19 row lock...' },
+            { t: 1260, state: 'Req A commits ledger #408', line: '<span class="log-ok">[11ms]</span> Req A: inserted ledger #408, balance -> 60.00 EUR -> 201 Created' },
+            { t: 1680, state: 'Done: zero double-spend', line: '<span class="log-warn">[12ms]</span> Req B: lock released -> found idempotency key tx-91c -> 200 Safe' }
+          ]
+        },
+        rfq: {
+          endpoint: 'POST /api/v1/rfq/award',
+          svgA: 'quote #72 won',
+          svgB1: '409 Locked',
+          svgB2: 'already awarded',
+          idle: '<span class="log-dim">[ready]</span> Click "Run 2 concurrent requests" to see atomic RFQ supplier awarding prevent double selection.',
+          steps: [
+            { t: 0, state: '2 admins award RFQ #55', line: '<span class="log-dim">[00ms]</span> Req A (quote #72) + Req B (quote #74) target RFQ #55' },
+            { t: 420, state: 'Req A locks RFQ #55 row', line: '<span class="log-ok">[02ms]</span> Req A: SELECT * FROM rfqs WHERE id=55 FOR UPDATE' },
+            { t: 840, state: 'Req B queued behind lock', line: '<span class="log-warn">[03ms]</span> Req B: waiting for exclusive lock on rfqs.id=55...' },
+            { t: 1260, state: 'Req A commits award #72', line: '<span class="log-ok">[09ms]</span> Req A: rfqs.status=Awarded, quote #72 selected -> 201 Created' },
+            { t: 1680, state: 'Done: single winner enforced', line: '<span class="log-warn">[10ms]</span> Req B: status !== OpenForAward -> 409 Conflict (safe abort)' }
+          ]
+        }
+      };
+
+      function clearSimTimers() {
+        simTimers.forEach(clearTimeout);
+        simTimers = [];
+      }
+
+      function setMode(mode) {
+        clearSimTimers();
+        if (simRunBtn) simRunBtn.disabled = false;
+        simMode = mode;
+        var s = scenarios[mode];
+        modeBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+        });
+        if (simEndpoint) simEndpoint.textContent = s.endpoint;
+        if (svgOutASub) svgOutASub.textContent = s.svgA;
+        if (svgOutBSub1) svgOutBSub1.textContent = s.svgB1;
+        if (svgOutBSub2) svgOutBSub2.textContent = s.svgB2;
+        if (simState) simState.textContent = 'InnoDB row lock active';
+        if (simLog) simLog.innerHTML = s.idle;
+      }
+
+      modeBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          setMode(b.getAttribute('data-mode'));
+        });
+      });
+
+      if (simRunBtn && simLog && simState) {
+        simRunBtn.addEventListener('click', function () {
+          clearSimTimers();
+          var s = scenarios[simMode];
+          if (reducedMotion) {
+            simState.textContent = s.steps[s.steps.length - 1].state;
+            simLog.innerHTML = s.steps.map(function (st) { return st.line; }).join('\n');
+            return;
+          }
+          simRunBtn.disabled = true;
+          simLog.innerHTML = '';
+          s.steps.forEach(function (st, idx) {
+            var id = setTimeout(function () {
+              simState.textContent = st.state;
+              simLog.innerHTML += (idx > 0 ? '\n' : '') + st.line;
+              if (idx === s.steps.length - 1) {
+                simRunBtn.disabled = false;
+              }
+            }, st.t);
+            simTimers.push(id);
+          });
+        });
+      }
     })();
   </script>
 </body>
