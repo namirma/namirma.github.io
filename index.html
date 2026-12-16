@@ -206,6 +206,7 @@
       color: var(--muted);
       text-decoration: none;
       padding: 6px 0;
+      white-space: nowrap;
       transition: color 150ms ease;
     }
     .nav-links a:hover { color: var(--ink); }
@@ -272,16 +273,17 @@
     }
     .hero-left { min-width: 0; }
     .hero-status {
-      display: inline-flex;
+      display: inline-grid;
+      grid-template-columns: 7px 1fr;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 5px 12px;
+      gap: 9px;
+      padding: 6px 12px;
       background: var(--surface);
       border: 1px solid var(--rule-strong);
       border-radius: 999px;
       font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
       font-size: 11.8px;
+      line-height: 1.35;
       color: var(--ink);
       margin-bottom: 20px;
       font-variant-numeric: tabular-nums;
@@ -880,10 +882,13 @@
       .code-panel pre { font-size: 11.8px; }
     }
     @media (max-width: 520px) {
+      .nav-links { gap: 11px; }
+      .nav-links a { font-size: 13px; }
       .nav-links .hide-xs { display: none; }
       .hero-actions .btn { width: 100%; }
       .hero-facts { flex-direction: column; gap: 6px; }
-      .hero-status { font-size: 11px; border-radius: 8px; }
+      .hero-status { font-size: 11px; border-radius: 8px; align-items: start; }
+      .hero-status .status-dot { margin-top: 4px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
